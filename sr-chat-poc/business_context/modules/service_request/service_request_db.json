@@ -1,0 +1,26 @@
+{
+  "_id": "sr_01K2ABCDEF123456789",
+  "shortId": 1042,
+  "buildingId": "BLDG-001",
+
+  "title": "Kitchen sink is leaking",
+  "shortTitle": "Leaking kitchen sink",
+  "requestDetails": "Water is leaking from the pipe underneath the kitchen sink. The leak started this morning and is getting worse.",
+
+  "type": "plumbing",
+  "issueArea": "kitchen",
+  "nextStepActor": "property_manager",
+  "status": "open",
+
+  "createdDate": "2026-08-14T15:30:00.000Z",
+  "updatedDate": "2026-08-14T15:30:00.000Z",
+
+  "creatorId": "resident_123",
+  "creatorRoleName": "tenant",
+
+  "lastEditorId": "resident_123",
+  "lastEditorRoleName": "tenant",
+
+  "attachments": [],
+  "relatedIdentities": []
+}

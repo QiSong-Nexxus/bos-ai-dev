@@ -1,0 +1,113 @@
+{
+  "buildings": [
+    {
+      "building_id": "BLDG-001",
+      "name": "Maple Heights",
+      "address": "100 Example Street, Toronto, ON",
+      "units": [
+        {
+          "unit_number": "101",
+          "occupancy_type": "tenant",
+          "residents": [
+            {
+              "name": "Daniel Lee",
+              "email": "daniel.lee@example.com"
+            }
+          ]
+        },
+        {
+          "unit_number": "102",
+          "occupancy_type": "owner",
+          "residents": [
+            {
+              "name": "Emily Chen",
+              "email": "emily.chen@example.com"
+            }
+          ]
+        },
+        {
+          "unit_number": "205",
+          "occupancy_type": "tenant",
+          "residents": [
+            {
+              "name": "Michael Brown",
+              "email": "michael.brown@example.com"
+            },
+            {
+              "name": "Jessica Brown",
+              "email": "jessica.brown@example.com"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "building_id": "BLDG-002",
+      "name": "Lakeview Residences",
+      "address": "250 Sample Avenue, Toronto, ON",
+      "units": [
+        {
+          "unit_number": "304",
+          "occupancy_type": "owner",
+          "residents": [
+            {
+              "name": "Olivia Wilson",
+              "email": "olivia.wilson@example.com"
+            }
+          ]
+        },
+        {
+          "unit_number": "1205",
+          "occupancy_type": "tenant",
+          "residents": [
+            {
+              "name": "Kevin Zhang",
+              "email": "kevin.zhang@example.com"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "building_id": "BLDG-003",
+      "name": "Kingston Towers",
+      "address": "500 Demo Road, Toronto, ON",
+      "units": [
+        {
+          "unit_number": "401",
+          "occupancy_type": "tenant",
+          "residents": [
+            {
+              "name": "Sophia Martin",
+              "email": "sophia.martin@example.com"
+            }
+          ]
+        },
+        {
+          "unit_number": "706",
+          "occupancy_type": "owner",
+          "residents": [
+            {
+              "name": "Ethan Wong",
+              "email": "ethan.wong@example.com"
+            }
+          ]
+        },
+        {
+          "unit_number": "1102",
+          "occupancy_type": "tenant",
+          "residents": [
+            {
+              "name": "Rachel Kim",
+              "email": "rachel.kim@example.com"
+            },
+            {
+              "name": "Alex Kim",
+              "email": "alex.kim@example.com"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

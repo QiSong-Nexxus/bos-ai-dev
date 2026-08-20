@@ -1,0 +1,19 @@
+{
+  "property_managers": [
+    {
+      "name": "Sarah Mitchell",
+      "email": "sarah.mitchell@example-property.com",
+      "building_ids": [
+        "BLDG-001",
+        "BLDG-002"
+      ]
+    },
+    {
+      "name": "James Patel",
+      "email": "james.patel@example-property.com",
+      "building_ids": [
+        "BLDG-003"
+      ]
+    }
+  ]
+}
