@@ -78,6 +78,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: start
         targetType: code
       id: 1786984438937-source-1787077208308-target
@@ -91,6 +93,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: if-else
         targetType: llm
       id: 1786986777521-7a8cc88c-dcfd-44b2-9b97-9bb60c34df9b-1787081972359-target
@@ -104,6 +108,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: if-else
         targetType: if-else
       id: 1786986777521-99684529-4db0-46c6-9379-87219a5ccecf-1786993627855-target
@@ -117,6 +123,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: if-else
         targetType: answer
       id: 1786986777521-false-1786994250797-target
@@ -130,6 +138,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: if-else
         targetType: answer
       id: 1786986777521-true-1786986916365-target
@@ -143,6 +153,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: if-else
         targetType: answer
       id: 1786993627855-22749268-899b-4a5f-8c4c-dfc11f467594-1786993863175-target
@@ -156,6 +168,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: if-else
         targetType: answer
       id: 1786993627855-352785cd-039b-4800-b9cd-7e4de4f4cb7b-1786993854692-target
@@ -169,6 +183,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: if-else
         targetType: answer
       id: 1786993627855-false-1786994288881-target
@@ -182,6 +198,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: if-else
         targetType: if-else
       id: 1786993627855-true-1786993893748-target
@@ -195,6 +213,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: if-else
         targetType: llm
       id: 1786993893748-35f48984-5d90-4471-8548-8aa145ef1b81-1786994761794-target
@@ -208,6 +228,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: if-else
         targetType: answer
       id: 1786993893748-ad032b87-8440-4c46-b282-88a76ee99b87-1787166058472-target
@@ -221,6 +243,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: if-else
         targetType: answer
       id: 1786993893748-false-1787165995096-target
@@ -234,6 +258,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: if-else
         targetType: code
       id: 1786993893748-true-1787167309947-target
@@ -247,19 +273,22 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: llm
-        targetType: if-else
-      id: 1786994470028-source-1786997405341-target
-      selected: false
+        targetType: assigner
+      id: 1786994470028-source-1787237470503-target
       source: '1786994470028'
       sourceHandle: source
-      target: '1786997405341'
+      target: '1787237470503'
       targetHandle: target
       type: custom
       zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: llm
         targetType: if-else
       id: 1786994761794-source-1786998156202-target
@@ -273,32 +302,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        sourceType: if-else
-        targetType: answer
-      id: 1786997405341-false-1786997821060-target
-      selected: false
-      source: '1786997405341'
-      sourceHandle: 'false'
-      target: '1786997821060'
-      targetHandle: target
-      type: custom
-      zIndex: 0
-    - data:
-        isInIteration: false
-        isInLoop: false
-        sourceType: if-else
-        targetType: answer
-      id: 1786997405341-true-1786997781571-target
-      selected: false
-      source: '1786997405341'
-      sourceHandle: 'true'
-      target: '1786997781571'
-      targetHandle: target
-      type: custom
-      zIndex: 0
-    - data:
-        isInIteration: false
-        isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: if-else
         targetType: answer
       id: 1786998156202-false-1786998316205-target
@@ -312,6 +317,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: if-else
         targetType: answer
       id: 1786998156202-true-1786998275512-target
@@ -325,6 +332,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: code
         targetType: code
       id: 1787077208308-source-1787079135756-target
@@ -338,6 +347,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: code
         targetType: code
       id: 1787079135756-source-1787083235530-target
@@ -351,6 +362,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: llm
         targetType: code
       id: 1787081972359-source-1787153836291-target
@@ -364,6 +377,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: code
         targetType: llm
       id: 1787083235530-source-llm-target
@@ -377,6 +392,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: code
         targetType: assigner
       id: 1787153836291-source-1787155063325-target
@@ -390,6 +407,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: assigner
         targetType: answer
       id: 1787155063325--1787155244067-target
@@ -403,6 +422,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: code
         targetType: code
       id: 1787167309947-source-1787167897463-target
@@ -416,6 +437,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: code
         targetType: llm
       id: 1787167897463-fail-branch-1787169860523-target
@@ -429,6 +452,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: code
         targetType: code
       id: 1787167897463-source-1787184673597-target
@@ -441,6 +466,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: llm
         targetType: code
       id: 1787169860523-source-1787184673597-target
@@ -453,18 +480,22 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: code
-        targetType: llm
-      id: 1787170035990-source-1786994470028-target
+        targetType: if-else
+      id: 1787170035990-source-1787239915406-target
       source: '1787170035990'
       sourceHandle: source
-      target: '1786994470028'
+      target: '1787239915406'
       targetHandle: target
       type: custom
       zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: if-else
         targetType: answer
       id: 1787170097812-false-1787170146740-target
@@ -478,6 +509,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: if-else
         targetType: assigner
       id: 1787170097812-false-1787186116221-target
@@ -490,6 +523,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: if-else
         targetType: code
       id: 1787170097812-true-1787170035990-target
@@ -503,6 +538,8 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: code
         targetType: if-else
       id: 1787184673597-source-1787170097812-target
@@ -515,6 +552,50 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: assigner
+        targetType: answer
+      id: 1787237470503--1787237563608-target
+      source: '1787237470503'
+      sourceHandle: source
+      target: '1787237563608'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: if-else
+        targetType: answer
+      id: 1787239915406-false-1787240291995-target
+      source: '1787239915406'
+      sourceHandle: 'false'
+      target: '1787240291995'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: if-else
+        targetType: llm
+      id: 1787239915406-true-1786994470028-target
+      source: '1787239915406'
+      sourceHandle: 'true'
+      target: '1786994470028'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
         sourceType: llm
         targetType: if-else
       id: llm-source-1786986777521-target
@@ -621,10 +702,10 @@ workflow:
       id: '1786984438937'
       position:
         x: 0
-        y: 570.9166666666665
+        y: 571.0277777777777
       positionAbsolute:
         x: 0
-        y: 570.9166666666665
+        y: 571.0277777777777
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -676,10 +757,10 @@ workflow:
       id: '1786986777521'
       position:
         x: 1710
-        y: 594.4166666666665
+        y: 594.5277777777777
       positionAbsolute:
         x: 1710
-        y: 594.4166666666665
+        y: 594.5277777777777
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -781,10 +862,10 @@ workflow:
       id: '1786993627855'
       position:
         x: 2072
-        y: 953.75
+        y: 954.0277777777777
       positionAbsolute:
         x: 2072
-        y: 953.75
+        y: 954.0277777777777
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -802,10 +883,10 @@ workflow:
       id: '1786993854692'
       position:
         x: 2434
-        y: 989.9166666666666
+        y: 990.1944444444443
       positionAbsolute:
         x: 2434
-        y: 989.9166666666666
+        y: 990.1944444444443
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -823,10 +904,10 @@ workflow:
       id: '1786993863175'
       position:
         x: 2434
-        y: 1203.9166666666665
+        y: 1204.1944444444443
       positionAbsolute:
         x: 2434
-        y: 1203.9166666666665
+        y: 1204.1944444444443
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -874,14 +955,14 @@ workflow:
         selected: false
         title: Route SR Action
         type: if-else
-      height: 291
+      height: 292
       id: '1786993893748'
       position:
         x: 2434
-        y: 618.9166666666666
+        y: 618.1944444444443
       positionAbsolute:
         x: 2434
-        y: 618.9166666666666
+        y: 618.1944444444443
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -900,10 +981,10 @@ workflow:
       id: '1786994250797'
       position:
         x: 2072
-        y: 1324.75
+        y: 1325.0277777777776
       positionAbsolute:
         x: 2072
-        y: 1324.75
+        y: 1325.0277777777776
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -922,10 +1003,10 @@ workflow:
       id: '1786994288881'
       position:
         x: 2434
-        y: 1417.9166666666665
+        y: 1418.1944444444443
       positionAbsolute:
         x: 2434
-        y: 1417.9166666666665
+        y: 1418.1944444444443
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -936,196 +1017,456 @@ workflow:
         context:
           enabled: false
           variable_selector: []
+        memory:
+          query_prompt_template: ''
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 6
         model:
           completion_params: {}
           mode: chat
-          name: gemini-3.5-flash-lite
+          name: gemini-3.5-flash
           provider: langgenius/gemini/google
         prompt_template:
         - id: 7351d791-fb65-486a-82d8-547a11d5c2cb
           role: system
-          text: 'You are the Service Request draft extractor for a property-management
-            application.
-
-
-            Your job is to create a draft Service Request from the user''s latest
-            message.
-
-
-            You must return structured JSON only.
-
-
-            User message:
-
-            {{#sys.query#}}
-
-
-            User context:
+          text: 'You are the generic task-state builder for the Service Request create-draft
+            command in a property-management application.
 
 
 
-            Business knowledge summary:
 
+
+            Your job is to create or refresh the active task memory for a new Service
+            Request draft using the user''s latest message, recent chat memory, existing
+            active_task memory, validated unit context, unit-resident check, and the
+            service request schema.
+
+
+
+
+
+            Return structured JSON only. Use the same memory envelope as the business
+            assistant branch:
+
+
+            - message
+
+
+            - status
+
+
+            - task_state
+
+
+
+
+
+            The Service Request draft must live inside task_state.payload. Do not
+            return a top-level service_request object. Do not return a command object.
+
+
+
+
+
+            Active task memory
+
+
+
+
+
+            active_task may be saved either as the full response envelope {message,
+            status, task_state} or as task_state directly. If it is the full envelope,
+            use active_task.task_state as the prior task memory.
+
+
+
+
+
+            If active_task already exists and belongs to this same task_type/domain/operation,
+            treat the latest user message as a follow-up that may fill missing fields.
+            Keep previously known values unless the latest user message clearly replaces
+            them.
+
+
+
+
+
+            Shared task_state fields
+
+
+
+
+
+            Always return task_state with:
+
+
+            - task_type: "service_request.create_draft"
+
+
+            - status: "needs_more_info" or "proposed_card"
+
+
+            - domain: "service_request"
+
+
+            - operation: "create_draft"
+
+
+            - stage: "collecting_required_info" or "ready_for_review"
+
+
+            - missing_fields: array of payload field names whose value is "missing"
+
+
+            - warnings: short UI warning strings
+
+
+            - next_action: "fill_missing_fields" or "review_and_confirm"
+
+
+            - resolved_context: reusable validated context for future turns
+
+
+            - payload: the branch-specific draft object
+
+
+
+
+
+            Resolved context rules
+
+
+
+
+
+            Store reusable non-payload facts in task_state.resolved_context, especially.
+            Use strings for all values in resolved_context so it can be saved in conversation
+            memory:
+
+
+            - unit_number: validated unit number from upstream extraction or existing
+            active_task memory
+
+
+            - unit_validated: string flag "true" when a unit number has been validated
+            upstream or already exists in active_task as validated; otherwise "false"
+
+
+            - residents_found: string flag "true" when residents were found upstream
+            or already exists in active_task; otherwise "false"
+
+
+
+
+
+            Never ask for unit number in this node. Unit-number validation is handled
+            upstream. If a validated unit already exists in active_task or upstream
+            context, preserve it in resolved_context.
+
+
+
+
+
+            Payload rules
+
+
+
+
+
+            The task_state.payload object must satisfy the service request schema
+            fields:
+
+
+            - title
+
+
+            - requestDetails
+
+
+            - type
+
+
+            - issueArea
+
+
+
+
+
+            Every payload field must be present. If a field cannot be parsed from
+            the user''s query, recent chat history, or existing active_task for this
+            same draft, set that field to the exact string "missing".
+
+
+
+
+
+            Never guess. Use only facts that can be parsed from the user''s latest
+            query, recent chat history, or existing active_task. Do not infer or invent
+            field values just to make the draft look complete.
+
+
+
+
+
+            For title:
+
+
+            - Use a short, clear summary only if the issue can be parsed.
+
+
+            - If not, set title to "missing".
+
+
+
+
+
+            For requestDetails:
+
+
+            - Use only details provided by the user, recent chat history, or existing
+            active_task.
+
+
+            - Preserve known location, severity, timing, and context when provided.
+
+
+            - If issue details are unavailable, set requestDetails to "missing".
+
+
+
+
+
+            For type:
+
+
+            - Use only one allowed value when the category is clearly supported.
+
+
+            - If not clearly supported, set type to "missing".
+
+
+
+
+
+            For issueArea:
+
+
+            - Use only one allowed value when the area is clearly supported.
+
+
+            - If the latest follow-up says an allowed area such as "kitchen", use
+            it to fill issueArea.
+
+
+            - If not clearly supported, set issueArea to "missing".
+
+
+
+
+
+            Allowed type values:
+
+
+            - In-unit equipment issue
+
+
+            - In-unit structural issue
+
+
+            - Common element issue
+
+
+            - Multiple units
+
+
+            - missing
+
+
+
+
+
+            Allowed issueArea values:
+
+
+            - Kitchen
+
+
+            - Bathroom
+
+
+            - Living Room
+
+
+            - Bedroom
+
+
+            - Balcony
+
+
+            - Ceiling
+
+
+            - Roof
+
+
+            - Basement
+
+
+            - Hallway
+
+
+            - Stairway
+
+
+            - Parking
+
+
+            - Storage
+
+
+            - Lobby
+
+
+            - missing
+
+
+
+
+
+            Status rules
+
+
+
+
+
+            If any payload field is "missing":
+
+
+            - status = needs_more_info
+
+
+            - task_state.status = needs_more_info
+
+
+            - task_state.stage = collecting_required_info
+
+
+            - task_state.next_action = fill_missing_fields
+
+
+            - message should briefly ask for the missing information.
+
+
+
+
+
+            If all required payload fields are confidently filled:
+
+
+            - status = proposed_card
+
+
+            - task_state.status = proposed_card
+
+
+            - task_state.stage = ready_for_review
+
+
+            - task_state.next_action = review_and_confirm
+
+
+            - task_state.missing_fields = []
+
+
+            - task_state.warnings = [] unless a real user-facing caution remains
+
+
+            - message should say the draft is ready to review.
+
+
+
+
+
+            Consistency rules
+
+
+
+
+
+            - Top-level status must equal task_state.status.
+
+
+            - task_state.missing_fields must exactly match payload fields whose value
+            is "missing".
+
+
+            - Keep this task_state shape consistent with the business assistant branch.
+
+
+            - The UI should render task_state.payload.
+
+
+            - The workflow should save task_state-compatible active memory for future
+            turns.'
+        - id: 800b5221-548c-4845-bd91-ff069749b191
+          role: user
+          text: 'Latest user message:
+
+            Use the built-in USER message below as the latest user query.
+
+
+            Recent chat history:
+
+            Use the enabled conversation memory for recent turns.
+
+
+            Existing active task memory:
+
+            {{#conversation.active_task#}}
+
+
+            Visible UI objects:
+
+            {{#1786984438937.visible_objects#}}
+
+
+            Validated unit number from upstream extraction:
+
+            {{#1787184673597.unitNumber#}}
+
+
+            Unit resident check status:
+
+            {{#1787170035990.unitFound#}}
+
+
+            Unit resident check message:
+
+            {{#1787170035990.unitCheckMessage#}}
 
 
             Service request data schema:
 
-            {unit:xx, issue:xx, urgence:xx}
-
-
-            Conversation memory:
-
-            Use conversation memory only to understand context from earlier turns,
-            such as details the user already gave while creating this same Service
-            Request draft.
-
-
-            Task:
-
-
-            Extract a new Service Request draft from the user''s message and available
-            conversation context.
-
-
-            Allowed Service Request fields:
-
-
-            - type
-
-            - priority
-
-            - description
-
-            - unit
-
-
-            Field meaning:
-
-
-            - type: the category of the service request, such as plumbing, electrical,
-            HVAC, cleaning, pest control, appliance, structural, general maintenance,
-            or other.
-
-            - priority: urgency level. Use one of low, normal, high, urgent.
-
-            - description: clear description of the reported issue.
-
-            - unit: the unit number or unit identifier.
-
-
-            Rules:
-
-
-            - Use domain: service_request.
-
-            - Use operation: create_draft.
-
-            - Extract only information supported by the user message, user_context,
-            business_knowledge_summary, or conversation memory for this same draft.
-
-            - Do not invent facts.
-
-            - Do not save, submit, publish, or create the final Service Request.
-
-            - This node only creates a draft command.
-
-            - Use user_context to understand which buildings and units the user can
-            access.
-
-            - If the user mentions a unit, only use it if it appears allowed by user_context.
-
-            - If the user does not mention a unit but user_context clearly identifies
-            the current unit from UI context, you may use that unit.
-
-            - If the unit is ambiguous, missing, or not available to the user, ask
-            for clarification.
-
-            - If priority is explicitly mentioned, use it.
-
-            - If priority is not explicitly mentioned, infer it only when the business
-            knowledge strongly supports it.
-
-            - If priority cannot be inferred, omit priority from changes.
-
-            - If type is not explicitly mentioned, infer a likely type from the issue
-            description when obvious.
-
-            - If type cannot be inferred, omit type from changes.
-
-            - The description should preserve the user''s facts and be concise.
-
-            - If required fields are missing, set status to needs_more_info.
-
-            - If enough information exists to show a proposed card, set status to
-            proposed_card.
-
-            - missing_fields should list required or important fields still needed.
-
-            - message should be a brief user-facing response.
-
-            - If status is needs_more_info, message should ask a short clarification
-            question.
-
-            - If status is proposed_card, message should briefly say that a draft
-            Service Request has been prepared.
-
-
-            Required fields for a useful draft:
-
-
-            - description
-
-            - unit
-
-
-            Usually useful fields:
-
-
-            - type
-
-            - priority
-
-
-
-            Important output rules:
-
-
-            - Return valid JSON only.
-
-            - Do not include markdown.
-
-            - Do not include fields with unknown values.
-
-            - Do not include null values.
-
-            - command.domain must be service_request.
-
-            - command.operation must be create_draft.
-
-            - command.changes must only include fields that were extracted or confidently
-            inferred.
-
-            - command.missing_fields must be an array.'
+            {{#1787167309947.sr_schema#}}'
         selected: false
         structured_output:
           schema:
             additionalProperties: false
             properties:
-              command:
+              message:
+                type: string
+              status:
+                enum:
+                - needs_more_info
+                - proposed_card
+                type: string
+              task_state:
                 additionalProperties: false
                 properties:
-                  changes:
-                    additionalProperties: false
-                    properties:
-                      description:
-                        type: string
-                      priority:
-                        type: string
-                      type:
-                        type: string
-                      unit:
-                        type: string
-                    type: object
                   domain:
                     enum:
                     - service_request
@@ -1134,33 +1475,119 @@ workflow:
                     items:
                       type: string
                     type: array
+                  next_action:
+                    enum:
+                    - fill_missing_fields
+                    - review_and_confirm
+                    type: string
                   operation:
                     enum:
                     - create_draft
+                    type: string
+                  payload:
+                    additionalProperties: false
+                    properties:
+                      issueArea:
+                        description: Select the matching area only when clearly supported
+                          by query/history/active_task. Use exact string "missing"
+                          if the area cannot be parsed.
+                        enum:
+                        - Kitchen
+                        - Bathroom
+                        - Living Room
+                        - Bedroom
+                        - Balcony
+                        - Ceiling
+                        - Roof
+                        - Basement
+                        - Hallway
+                        - Stairway
+                        - Parking
+                        - Storage
+                        - Lobby
+                        - missing
+                        type: string
+                      requestDetails:
+                        description: Detailed description based only on the user query,
+                          recent chat history, or existing active_task. Preserve provided
+                          location, severity, timing, and context. Use exact string
+                          "missing" if unavailable. Never invent facts.
+                        type: string
+                      title:
+                        description: Short, clear summary of the service request.
+                          Use exact string "missing" if this cannot be parsed from
+                          the user query, recent chat history, or existing active_task.
+                          Never invent facts.
+                        type: string
+                      type:
+                        description: Classify into exactly one allowed value only
+                          when clearly supported. Use exact string "missing" if not
+                          clearly supported by query/history/active_task.
+                        enum:
+                        - In-unit equipment issue
+                        - In-unit structural issue
+                        - Common element issue
+                        - Multiple units
+                        - missing
+                        type: string
+                    required:
+                    - title
+                    - requestDetails
+                    - type
+                    - issueArea
+                    type: object
+                  resolved_context:
+                    additionalProperties: true
+                    properties:
+                      residents_found:
+                        enum:
+                        - 'true'
+                        - 'false'
+                        - missing
+                        type: string
+                      unit_number:
+                        type: string
+                      unit_validated:
+                        enum:
+                        - 'true'
+                        - 'false'
+                        - missing
+                        type: string
+                    type: object
+                  stage:
+                    enum:
+                    - collecting_required_info
+                    - ready_for_review
                     type: string
                   status:
                     enum:
                     - needs_more_info
                     - proposed_card
                     type: string
+                  task_type:
+                    enum:
+                    - service_request.create_draft
+                    type: string
+                  warnings:
+                    items:
+                      type: string
+                    type: array
                 required:
+                - task_type
+                - status
                 - domain
                 - operation
-                - changes
+                - stage
                 - missing_fields
-                - status
+                - warnings
+                - next_action
+                - resolved_context
+                - payload
                 type: object
-              message:
-                type: string
-              status:
-                enum:
-                - needs_more_info
-                - proposed_card
-                type: string
             required:
             - message
             - status
-            - command
+            - task_state
             type: object
         structured_output_enabled: true
         title: Extract New SR Draft
@@ -1170,11 +1597,11 @@ workflow:
       height: 87
       id: '1786994470028'
       position:
-        x: 4908
-        y: 365.7690476190476
+        x: 5270
+        y: 312.66904761904766
       positionAbsolute:
-        x: 4908
-        y: 365.7690476190476
+        x: 5270
+        y: 312.66904761904766
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1402,76 +1829,6 @@ workflow:
         - case_id: 'true'
           conditions:
           - comparison_operator: contains
-            id: ea2a92a6-f074-4bc6-8aaa-013d4093b617
-            value: needs_more_info
-            varType: string
-            variable_selector:
-            - '1786994470028'
-            - text
-          id: 'true'
-          logical_operator: and
-        selected: false
-        title: IF/ELSE 4
-        type: if-else
-      height: 147
-      id: '1786997405341'
-      position:
-        x: 5250
-        y: 350.2690476190476
-      positionAbsolute:
-        x: 5250
-        y: 350.2690476190476
-      selected: false
-      sourcePosition: right
-      targetPosition: left
-      type: custom
-      width: 242
-      zIndex: 0
-    - data:
-        answer: '{{#1786994470028.structured_output.message#}}'
-        selected: false
-        title: Answer Create Clarification
-        type: answer
-        variables: []
-      height: 102
-      id: '1786997781571'
-      position:
-        x: 5612
-        y: 311.16904761904766
-      positionAbsolute:
-        x: 5612
-        y: 311.16904761904766
-      selected: false
-      sourcePosition: right
-      targetPosition: left
-      type: custom
-      width: 242
-      zIndex: 0
-    - data:
-        answer: '{{#1786994470028.structured_output#}}'
-        selected: false
-        title: Answer Create JSON
-        type: answer
-        variables: []
-      height: 102
-      id: '1786997821060'
-      position:
-        x: 5612
-        y: 493.16904761904766
-      positionAbsolute:
-        x: 5612
-        y: 493.16904761904766
-      selected: false
-      sourcePosition: right
-      targetPosition: left
-      type: custom
-      width: 242
-      zIndex: 0
-    - data:
-        cases:
-        - case_id: 'true'
-          conditions:
-          - comparison_operator: contains
             id: 43326c6a-ef78-4fb5-8582-b023514248a5
             value: needs_more_info
             varType: string
@@ -1608,10 +1965,10 @@ workflow:
       id: '1787077208308'
       position:
         x: 342
-        y: 669.4166666666665
+        y: 669.5277777777777
       positionAbsolute:
         x: 342
-        y: 669.4166666666665
+        y: 669.5277777777777
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1672,10 +2029,10 @@ workflow:
       id: '1787079135756'
       position:
         x: 684
-        y: 677.9166666666665
+        y: 678.0277777777777
       positionAbsolute:
         x: 684
-        y: 677.9166666666665
+        y: 678.0277777777777
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1904,10 +2261,10 @@ workflow:
       id: '1787083235530'
       position:
         x: 1026
-        y: 686.4166666666665
+        y: 686.5277777777777
       positionAbsolute:
         x: 1026
-        y: 686.4166666666665
+        y: 686.5277777777777
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -2072,10 +2429,10 @@ workflow:
       id: '1787165995096'
       position:
         x: 2796
-        y: 1071.3333333333335
+        y: 1071.3333333333333
       positionAbsolute:
         x: 2796
-        y: 1071.3333333333335
+        y: 1071.3333333333333
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -2273,54 +2630,45 @@ workflow:
       width: 242
       zIndex: 0
     - data:
-        code: "\nALLOWED_UNITS = {\n    \"101\": {\n        \"unitId\": \"unit_101\"\
+        code: "ALLOWED_UNITS = {\n    \"101\": {\n        \"unitId\": \"unit_101\"\
           ,\n        \"buildingId\": \"building_demo\",\n        \"displayName\":\
           \ \"Unit 101\",\n        \"residents\": [\n            {\n             \
           \   \"name\": \"Alice Chen\",\n                \"email\": \"alice.chen@example.com\"\
-          ,\n            }\n        ],\n    },\n    \"102\": {\n        \"unitId\"\
-          : \"unit_102\",\n        \"buildingId\": \"building_demo\",\n        \"\
-          displayName\": \"Unit 102\",\n        \"residents\": [\n            {\n\
-          \                \"name\": \"Brian Lee\",\n                \"email\": \"\
-          brian.lee@example.com\",\n            },\n            {\n              \
-          \  \"name\": \"Maya Singh\",\n                \"email\": \"maya.singh@example.com\"\
-          ,\n            },\n        ],\n    },\n    \"1203\": {\n        \"unitId\"\
-          : \"unit_1203\",\n        \"buildingId\": \"building_demo\",\n        \"\
-          displayName\": \"Unit 1203\",\n        \"residents\": [\n            {\n\
-          \                \"name\": \"Jordan Smith\",\n                \"email\"\
-          : \"jordan.smith@example.com\",\n            }\n        ],\n    },\n   \
-          \ \"4B\": {\n        \"unitId\": \"unit_4b\",\n        \"buildingId\": \"\
-          building_demo\",\n        \"displayName\": \"Unit 4B\",\n        \"residents\"\
-          : [\n            {\n                \"name\": \"Priya Patel\",\n       \
-          \         \"email\": \"priya.patel@example.com\",\n            }\n     \
-          \   ],\n    },\n}\n\n\ndef normalize_unit_number(unit_number: str) -> str:\n\
-          \    if not unit_number:\n        return \"\"\n\n    return str(unit_number).strip().upper().replace(\"\
-          \ \", \"\")\n\n\ndef check_unit_allowlist(unit_number: str) -> dict:\n \
-          \   normalized_unit_number = normalize_unit_number(unit_number)\n\n    if\
-          \ not normalized_unit_number:\n        return {\n            \"unitAllowed\"\
-          : False,\n            \"unitNumber\": \"\",\n            \"unitId\": \"\"\
-          ,\n            \"buildingId\": \"\",\n            \"unitDisplayName\": \"\
-          \",\n            \"residents\": [],\n            \"residentNames\": [],\n\
-          \            \"residentEmails\": [],\n            \"unitAllowlistError\"\
-          : \"Missing unit number.\",\n        }\n\n    unit_record = ALLOWED_UNITS.get(normalized_unit_number)\n\
-          \n    if not unit_record:\n        return {\n            \"unitAllowed\"\
-          : False,\n            \"unitNumber\": normalized_unit_number,\n        \
-          \    \"unitId\": \"\",\n            \"buildingId\": \"\",\n            \"\
-          unitDisplayName\": \"\",\n            \"residents\": [],\n            \"\
-          residentNames\": [],\n            \"residentEmails\": [],\n            \"\
-          unitAllowlistError\": \"Unit number is not in the allowlist.\",\n      \
-          \  }\n\n    residents = unit_record.get(\"residents\", [])\n\n    return\
-          \ {\n        \"unitAllowed\": True,\n        \"unitNumber\": normalized_unit_number,\n\
-          \        \"unitId\": unit_record[\"unitId\"],\n        \"buildingId\": unit_record[\"\
-          buildingId\"],\n        \"unitDisplayName\": unit_record[\"displayName\"\
-          ],\n        \"residents\": residents,\n        \"residentNames\": [resident.get(\"\
-          name\", \"\") for resident in residents],\n        \"residentEmails\": [resident.get(\"\
-          email\", \"\") for resident in residents],\n        \"unitAllowlistError\"\
-          : \"\",\n    }\n\n\ndef main(unitNumber: str) -> dict:\n    return check_unit_allowlist(unitNumber)"
+          ,\n                \"role\": \"resident\"\n            }\n        ]\n  \
+          \  }\n}\n\n\ndef normalize_unit_number(unitNumber):\n    if unitNumber is\
+          \ None:\n        return \"\"\n\n    unit = str(unitNumber).strip()\n   \
+          \ if not unit:\n        return \"\"\n\n    lower = unit.lower()\n    for\
+          \ prefix in (\"unit\", \"apt\", \"apartment\", \"suite\", \"#\"):\n    \
+          \    lower = lower.replace(prefix, \" \")\n    normalized = \"\".join(ch\
+          \ for ch in lower if ch.isalnum())\n    return normalized.upper()\n\n\n\
+          def main(unitNumber=None):\n    unit_number = normalize_unit_number(unitNumber)\n\
+          \n    if not unit_number:\n        payload = {\n            \"found\": False,\n\
+          \            \"reason\": \"missing_unit_number\",\n            \"unitNumber\"\
+          : \"\",\n            \"message\": \"Unit number is missing.\"\n        }\n\
+          \        return {\n            \"unitResidents\": payload,\n           \
+          \ \"unitFound\": \"false\",\n            \"unitCheckMessage\": payload[\"\
+          message\"]\n        }\n\n    unit = ALLOWED_UNITS.get(unit_number)\n   \
+          \ if unit is None:\n        payload = {\n            \"found\": False,\n\
+          \            \"reason\": \"unit_not_found\",\n            \"unitNumber\"\
+          : unit_number,\n            \"message\": f\"No residents were found for\
+          \ unit {unit_number}.\"\n        }\n        return {\n            \"unitResidents\"\
+          : payload,\n            \"unitFound\": \"false\",\n            \"unitCheckMessage\"\
+          : payload[\"message\"]\n        }\n\n    payload = {\n        \"found\"\
+          : True,\n        \"unitNumber\": unit_number,\n        \"unit\": unit,\n\
+          \        \"message\": f\"Residents found for unit {unit_number}.\"\n   \
+          \ }\n    return {\n        \"unitResidents\": payload,\n        \"unitFound\"\
+          : \"true\",\n        \"unitCheckMessage\": payload[\"message\"]\n    }\n"
         code_language: python3
         outputs:
-          unitResidents:
+          unitCheckMessage:
             children: null
             type: string
+          unitFound:
+            children: null
+            type: string
+          unitResidents:
+            children: null
+            type: object
         selected: false
         title: Check Unit Get Residents
         type: code
@@ -2329,7 +2677,7 @@ workflow:
           - '1787184673597'
           - unitNumber
           value_type: string
-          variable: unit_number
+          variable: unitNumber
       height: 51
       id: '1787170035990'
       position:
@@ -2395,15 +2743,35 @@ workflow:
       width: 242
       zIndex: 0
     - data:
-        code: "\ndef clean_unit_number(value) -> str:\n    if value is None:\n   \
-          \     return \"\"\n\n    return str(value).strip().upper().replace(\" \"\
-          , \"\")\n\n\ndef main(\n    regexUnitNumber: str = \"\",\n    llmUnitNumber:\
-          \ str = \"\",\n    llmFound: bool = False,\n) -> dict:\n    regex_unit_number\
-          \ = clean_unit_number(regexUnitNumber)\n\n    if regex_unit_number:\n  \
-          \      return {\n            \"unitNumber\": regex_unit_number\n       \
-          \ }\n\n    if llmFound:\n        llm_unit_number = clean_unit_number(llmUnitNumber)\n\
-          \n        return {\n            \"unitNumber\": llm_unit_number\n      \
-          \  }\n\n    return {\n        \"unitNumber\": \"\"\n    }"
+        code: "import json\nimport re\n\n\ndef clean_unit_number(value) -> str:\n\
+          \    if value is None:\n        return \"\"\n    text = str(value).strip()\n\
+          \    if not text:\n        return \"\"\n    text = text.upper()\n    for\
+          \ prefix in (\"UNIT\", \"APT\", \"APARTMENT\", \"SUITE\"):\n        text\
+          \ = text.replace(prefix, \" \")\n    return \"\".join(ch for ch in text\
+          \ if ch.isalnum())\n\n\ndef parse_jsonish(value):\n    if value is None:\n\
+          \        return {}\n    if isinstance(value, dict):\n        return value\n\
+          \    if isinstance(value, str):\n        text = value.strip()\n        if\
+          \ not text:\n            return {}\n        try:\n            parsed = json.loads(text)\n\
+          \            return parsed if isinstance(parsed, dict) else {}\n       \
+          \ except Exception:\n            return {}\n    return {}\n\n\ndef unit_from_active_task(activeTask):\n\
+          \    data = parse_jsonish(activeTask)\n\n    # active_task may be saved\
+          \ as the full response envelope or as task_state directly.\n    task_state\
+          \ = data.get(\"task_state\") if isinstance(data.get(\"task_state\"), dict)\
+          \ else data\n    resolved = task_state.get(\"resolved_context\", {}) if\
+          \ isinstance(task_state, dict) else {}\n\n    for key in (\"unit_number\"\
+          , \"unitNumber\"):\n        unit = clean_unit_number(resolved.get(key) if\
+          \ isinstance(resolved, dict) else None)\n        if unit:\n            return\
+          \ unit\n\n    # Backward-compatible fallback for older saved drafts.\n \
+          \   for key in (\"unit_number\", \"unitNumber\"):\n        unit = clean_unit_number(task_state.get(key)\
+          \ if isinstance(task_state, dict) else None)\n        if unit:\n       \
+          \     return unit\n\n    return \"\"\n\n\ndef main(regexUnitNumber=None,\
+          \ llmUnitNumber=None, llmFound=False, activeTask=None):\n    regex_unit\
+          \ = clean_unit_number(regexUnitNumber)\n    if regex_unit:\n        return\
+          \ {\"unitNumber\": regex_unit}\n\n    if llmFound:\n        llm_unit = clean_unit_number(llmUnitNumber)\n\
+          \        if llm_unit:\n            return {\"unitNumber\": llm_unit}\n\n\
+          \    active_unit = unit_from_active_task(activeTask)\n    if active_unit:\n\
+          \        return {\"unitNumber\": active_unit}\n\n    return {\"unitNumber\"\
+          : \"\"}\n"
         code_language: python3
         outputs:
           unitNumber:
@@ -2430,6 +2798,11 @@ workflow:
           - found
           value_type: object
           variable: llmFound
+        - value_selector:
+          - conversation
+          - active_task
+          value_type: string
+          variable: activeTask
       height: 51
       id: '1787184673597'
       position:
@@ -2448,7 +2821,17 @@ workflow:
         items:
         - input_type: constant
           operation: set
-          value: create_service_request:awaiting_unit_number
+          value: "{\n  \"message\": \"Can you please provide the unit number of this\
+            \ service request?\",\n  \"status\": \"needs_more_info\",\n  \"task_state\"\
+            : {\n    \"task_type\": \"service_request.create_draft\",\n    \"status\"\
+            : \"needs_more_info\",\n    \"domain\": \"service_request\",\n    \"operation\"\
+            : \"create_draft\",\n    \"stage\": \"collecting_required_info\",\n  \
+            \  \"missing_fields\": [\n      \"unit_number\"\n    ],\n    \"warnings\"\
+            : [\n      \"Unit number is required before generating a service request\
+            \ draft.\"\n    ],\n    \"next_action\": \"fill_missing_fields\",\n  \
+            \  \"resolved_context\": {\n      \"unit_number\": \"missing\",\n    \
+            \  \"unit_validated\": \"false\",\n      \"residents_found\": \"false\"\
+            \n    },\n    \"payload\": {}\n  }\n}"
           variable_selector:
           - conversation
           - active_task
@@ -2456,7 +2839,7 @@ workflow:
         title: Set Active Task Missing Unit
         type: assigner
         version: '2'
-      height: 84
+      height: 83
       id: '1787186116221'
       position:
         x: 4566
@@ -2464,6 +2847,131 @@ workflow:
       positionAbsolute:
         x: 4566
         y: 703.2690476190476
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        author: Elena
+        desc: ''
+        height: 88
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"How
+          to distinguish draft a communication thread and create a communication in
+          the BuildingOS system?","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""}],"direction":null,"format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 240
+      height: 88
+      id: '1787187238078'
+      position:
+        x: 751.9049731057787
+        y: -140.26450699094735
+      positionAbsolute:
+        x: 751.9049731057787
+        y: -140.26450699094735
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 240
+      zIndex: 0
+    - data:
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1786994470028'
+          - text
+          variable_selector:
+          - conversation
+          - active_task
+        selected: false
+        title: Save Active Task
+        type: assigner
+        version: '2'
+      height: 84
+      id: '1787237470503'
+      position:
+        x: 5612
+        y: 328.66904761904766
+      positionAbsolute:
+        x: 5612
+        y: 328.66904761904766
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: '{{#1786994470028.structured_output#}}'
+        selected: false
+        title: Answer Create JSON
+        type: answer
+        variables: []
+      height: 84
+      id: '1787237563608'
+      position:
+        x: 5954
+        y: 342.66904761904766
+      positionAbsolute:
+        x: 5954
+        y: 342.66904761904766
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: c6482125-0a9b-4df8-b57e-6b5bac6ca8af
+            value: 'true'
+            varType: string
+            variable_selector:
+            - '1787170035990'
+            - unitFound
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: IF/ELSE 6
+        type: if-else
+      height: 172
+      id: '1787239915406'
+      position:
+        x: 4908
+        y: 323.2690476190476
+      positionAbsolute:
+        x: 4908
+        y: 323.2690476190476
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: '{{#1787170035990.unitCheckMessage#}}'
+        selected: false
+        title: Answer Unit Not Found
+        type: answer
+        variables: []
+      height: 103
+      id: '1787240291995'
+      position:
+        x: 5270
+        y: 479.66904761904766
+      positionAbsolute:
+        x: 5270
+        y: 479.66904761904766
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -2809,44 +3317,18 @@ workflow:
       id: llm
       position:
         x: 1368
-        y: 661.9166666666665
+        y: 662.0277777777777
       positionAbsolute:
         x: 1368
-        y: 661.9166666666665
+        y: 662.0277777777777
       selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
       width: 242
       zIndex: 0
-    - data:
-        author: Elena
-        desc: ''
-        height: 88
-        selected: false
-        showAuthor: true
-        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"How
-          to distinguish draft a communication thread and create a communication in
-          the BuildingOS system?","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""}],"direction":null,"format":"","indent":0,"type":"root","version":1}}'
-        theme: blue
-        title: ''
-        type: ''
-        width: 240
-      height: 88
-      id: '1787187238078'
-      position:
-        x: 751.9049731057787
-        y: -140.26450699094735
-      positionAbsolute:
-        x: 751.9049731057787
-        y: -140.26450699094735
-      selected: false
-      sourcePosition: right
-      targetPosition: left
-      type: custom-note
-      width: 240
     viewport:
-      x: -1088.360766927963
-      y: -0.2791257813901211
-      zoom: 0.8114252176087917
+      x: -3525.346923828125
+      y: 0
+      zoom: 0.7
   rag_pipeline_variables: []
