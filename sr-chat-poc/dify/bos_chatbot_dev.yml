@@ -78,8 +78,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: start
         targetType: code
       id: 1786984438937-source-1787077208308-target
@@ -93,8 +91,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: if-else
         targetType: llm
       id: 1786986777521-7a8cc88c-dcfd-44b2-9b97-9bb60c34df9b-1787081972359-target
@@ -108,8 +104,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: if-else
         targetType: if-else
       id: 1786986777521-99684529-4db0-46c6-9379-87219a5ccecf-1786993627855-target
@@ -123,8 +117,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: if-else
         targetType: answer
       id: 1786986777521-false-1786994250797-target
@@ -138,8 +130,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: if-else
         targetType: answer
       id: 1786986777521-true-1786986916365-target
@@ -153,8 +143,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: if-else
         targetType: answer
       id: 1786993627855-22749268-899b-4a5f-8c4c-dfc11f467594-1786993863175-target
@@ -168,8 +156,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: if-else
         targetType: answer
       id: 1786993627855-352785cd-039b-4800-b9cd-7e4de4f4cb7b-1786993854692-target
@@ -183,8 +169,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: if-else
         targetType: answer
       id: 1786993627855-false-1786994288881-target
@@ -198,8 +182,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: if-else
         targetType: if-else
       id: 1786993627855-true-1786993893748-target
@@ -213,8 +195,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: if-else
         targetType: llm
       id: 1786993893748-35f48984-5d90-4471-8548-8aa145ef1b81-1786994761794-target
@@ -228,8 +208,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: if-else
         targetType: answer
       id: 1786993893748-ad032b87-8440-4c46-b282-88a76ee99b87-1787166058472-target
@@ -243,8 +221,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: if-else
         targetType: answer
       id: 1786993893748-false-1787165995096-target
@@ -258,8 +234,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: if-else
         targetType: code
       id: 1786993893748-true-1787167309947-target
@@ -273,8 +247,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: llm
         targetType: assigner
       id: 1786994470028-source-1787237470503-target
@@ -287,8 +259,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: llm
         targetType: if-else
       id: 1786994761794-source-1786998156202-target
@@ -302,8 +272,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: if-else
         targetType: answer
       id: 1786998156202-false-1786998316205-target
@@ -317,8 +285,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: if-else
         targetType: answer
       id: 1786998156202-true-1786998275512-target
@@ -332,8 +298,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: code
         targetType: code
       id: 1787077208308-source-1787079135756-target
@@ -347,8 +311,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: code
         targetType: code
       id: 1787079135756-source-1787083235530-target
@@ -362,8 +324,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: llm
         targetType: code
       id: 1787081972359-source-1787153836291-target
@@ -377,8 +337,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: code
         targetType: llm
       id: 1787083235530-source-llm-target
@@ -392,8 +350,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: code
         targetType: assigner
       id: 1787153836291-source-1787155063325-target
@@ -407,8 +363,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: assigner
         targetType: answer
       id: 1787155063325--1787155244067-target
@@ -422,8 +376,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: code
         targetType: code
       id: 1787167309947-source-1787167897463-target
@@ -437,8 +389,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: code
         targetType: llm
       id: 1787167897463-fail-branch-1787169860523-target
@@ -452,8 +402,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: code
         targetType: code
       id: 1787167897463-source-1787184673597-target
@@ -466,8 +414,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: llm
         targetType: code
       id: 1787169860523-source-1787184673597-target
@@ -480,8 +426,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: code
         targetType: if-else
       id: 1787170035990-source-1787239915406-target
@@ -494,8 +438,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: if-else
         targetType: answer
       id: 1787170097812-false-1787170146740-target
@@ -509,8 +451,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: if-else
         targetType: assigner
       id: 1787170097812-false-1787186116221-target
@@ -523,8 +463,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: if-else
         targetType: code
       id: 1787170097812-true-1787170035990-target
@@ -538,8 +476,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: code
         targetType: if-else
       id: 1787184673597-source-1787170097812-target
@@ -552,8 +488,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: assigner
         targetType: answer
       id: 1787237470503--1787237563608-target
@@ -566,8 +500,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: if-else
         targetType: answer
       id: 1787239915406-false-1787240291995-target
@@ -580,8 +512,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: if-else
         targetType: llm
       id: 1787239915406-true-1786994470028-target
@@ -594,8 +524,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        iteration_id: null
-        loop_id: null
         sourceType: llm
         targetType: if-else
       id: llm-source-1786986777521-target
@@ -796,9 +724,7 @@ workflow:
         selected: false
         showAuthor: true
         text: '{"root":{"children":[{"children":[{"detail":0,"format":1,"mode":"normal","style":"","text":"Improvement","type":"text","version":1},{"detail":0,"format":0,"mode":"normal","style":"","text":":
-          Instead of if/else, consider using agentic tool calling when the dimension
-          expands, also when dealing with cases where one user request leads to multiple
-          actions.","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":1,"textStyle":""}],"direction":null,"format":"","indent":0,"type":"root","version":1}}'
+          if/else vs. agentic tool calling","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":1,"textStyle":""}],"direction":null,"format":"","indent":0,"type":"root","version":1}}'
         theme: pink
         title: ''
         type: ''
@@ -955,7 +881,7 @@ workflow:
         selected: false
         title: Route SR Action
         type: if-else
-      height: 292
+      height: 291
       id: '1786993893748'
       position:
         x: 2434
@@ -1028,7 +954,7 @@ workflow:
         model:
           completion_params: {}
           mode: chat
-          name: gemini-3.5-flash
+          name: gemini-3.6-flash
           provider: langgenius/gemini/google
         prompt_template:
         - id: 7351d791-fb65-486a-82d8-547a11d5c2cb
@@ -1411,7 +1337,7 @@ workflow:
 
 
             - The workflow should save task_state-compatible active memory for future
-            turns.'
+            turns./'
         - id: 800b5221-548c-4845-bd91-ff069749b191
           role: user
           text: 'Latest user message:
@@ -1447,6 +1373,11 @@ workflow:
             Unit resident check message:
 
             {{#1787170035990.unitCheckMessage#}}
+
+
+            Unit and residents lookup JSON:
+
+            {{#1787170035990.unitResidentsJson#}}
 
 
             Service request data schema:
@@ -1487,10 +1418,11 @@ workflow:
                   payload:
                     additionalProperties: false
                     properties:
+                      buildingId:
+                        description: Mongo service request buildingId from validated
+                          unit lookup. Use exact string "missing" if unavailable.
+                        type: string
                       issueArea:
-                        description: Select the matching area only when clearly supported
-                          by query/history/active_task. Use exact string "missing"
-                          if the area cannot be parsed.
                         enum:
                         - Kitchen
                         - Bathroom
@@ -1507,22 +1439,37 @@ workflow:
                         - Lobby
                         - missing
                         type: string
+                      relatedIdentities:
+                        items:
+                          additionalProperties: true
+                          properties:
+                            displayName:
+                              type: string
+                            email:
+                              type: string
+                            identityId:
+                              type: string
+                            identityType:
+                              enum:
+                              - building
+                              - unit
+                              - resident
+                              - user
+                              - missing
+                              type: string
+                            roleName:
+                              type: string
+                          required:
+                          - identityType
+                          - identityId
+                          - displayName
+                          type: object
+                        type: array
                       requestDetails:
-                        description: Detailed description based only on the user query,
-                          recent chat history, or existing active_task. Preserve provided
-                          location, severity, timing, and context. Use exact string
-                          "missing" if unavailable. Never invent facts.
                         type: string
                       title:
-                        description: Short, clear summary of the service request.
-                          Use exact string "missing" if this cannot be parsed from
-                          the user query, recent chat history, or existing active_task.
-                          Never invent facts.
                         type: string
                       type:
-                        description: Classify into exactly one allowed value only
-                          when clearly supported. Use exact string "missing" if not
-                          clearly supported by query/history/active_task.
                         enum:
                         - In-unit equipment issue
                         - In-unit structural issue
@@ -1531,14 +1478,18 @@ workflow:
                         - missing
                         type: string
                     required:
+                    - buildingId
                     - title
                     - requestDetails
                     - type
                     - issueArea
+                    - relatedIdentities
                     type: object
                   resolved_context:
                     additionalProperties: true
                     properties:
+                      buildingId:
+                        type: string
                       residents_found:
                         enum:
                         - 'true'
@@ -2461,42 +2412,73 @@ workflow:
       width: 242
       zIndex: 0
     - data:
-        code: "import json\n\ndef main():\n\n    SERVICE_REQUEST_DRAFT_SCHEMA = {\n\
-          \    \"type\": \"object\",\n    \"additionalProperties\": False,\n    \"\
-          required\": [\"title\", \"requestDetails\", \"type\", \"issueArea\"],\n\
-          \    \"properties\": {\n        \"title\": {\n            \"type\": \"string\"\
-          ,\n            \"description\": (\n                \"Short, clear summary\
-          \ of the service request. \"\n                \"Infer from the user query.\
-          \ Do not invent facts.\"\n            ),\n        },\n        \"requestDetails\"\
-          : {\n            \"type\": \"string\",\n            \"description\": (\n\
-          \                \"Detailed description of the user's issue based only on\
-          \ the user query. \"\n                \"Preserve location, severity, timing,\
-          \ and context when provided.\"\n            ),\n        },\n        \"type\"\
-          : {\n            \"type\": \"string\",\n            \"enum\": [\n      \
-          \          \"In-unit equipment issue\",\n                \"In-unit structural\
-          \ issue\",\n                \"Common element issue\",\n                \"\
-          Multiple units\",\n            ],\n            \"description\": (\n    \
-          \            \"Classify the request into exactly one allowed value. \"\n\
-          \                \"Use 'In-unit equipment issue' for appliances, fixtures,\
-          \ devices, HVAC, \"\n                \"plumbing fixtures, or equipment inside\
-          \ a unit. \"\n                \"Use 'In-unit structural issue' for walls,\
-          \ floors, ceilings, doors, \"\n                \"windows, leaks, cracks,\
-          \ or built-in structural problems inside a unit. \"\n                \"\
-          Use 'Common element issue' for shared building areas. \"\n             \
-          \   \"Use 'Multiple units' if the issue affects more than one unit.\"\n\
-          \            ),\n        },\n        \"issueArea\": {\n            \"type\"\
-          : \"string\",\n            \"enum\": [\n                \"Kitchen\",\n \
-          \               \"Bathroom\",\n                \"Living Room\",\n      \
-          \          \"Bedroom\",\n                \"Balcony\",\n                \"\
-          Ceiling\",\n                \"Roof\",\n                \"Basement\",\n \
-          \               \"Hallway\",\n                \"Stairway\",\n          \
-          \      \"Parking\",\n                \"Storage\",\n                \"Lobby\"\
-          ,\n            ],\n            \"description\": (\n                \"Select\
-          \ the closest matching area where the issue is happening. \"\n         \
-          \       \"Use Lobby, Hallway, Stairway, Parking, Storage, Basement, or Roof\
-          \ \"\n                \"for shared/common-area issues.\"\n            ),\n\
-          \        },\n    },\n}\n\n    return {\n        \"sr_schema\": json.dumps(SERVICE_REQUEST_DRAFT_SCHEMA,\
-          \ ensure_ascii=False)\n    }\n"
+        code: "import json\n\n\ndef main():\n    SERVICE_REQUEST_DRAFT_SCHEMA = {\n\
+          \        \"type\": \"object\",\n        \"additionalProperties\": False,\n\
+          \        \"required\": [\n            \"buildingId\",\n            \"title\"\
+          ,\n            \"requestDetails\",\n            \"type\",\n            \"\
+          issueArea\",\n            \"relatedIdentities\",\n        ],\n        \"\
+          properties\": {\n            \"buildingId\": {\n                \"type\"\
+          : \"string\",\n                \"description\": (\n                    \"\
+          Mongo service request buildingId. Fill from the validated unit/building\
+          \ lookup. \"\n                    \"Use exact string 'missing' if unavailable.\
+          \ Never invent it.\"\n                ),\n            },\n            \"\
+          title\": {\n                \"type\": \"string\",\n                \"description\"\
+          : (\n                    \"Short, clear summary of the service request.\
+          \ \"\n                    \"Infer from the user query only when supported.\
+          \ Use exact string 'missing' if unavailable.\"\n                ),\n   \
+          \         },\n            \"requestDetails\": {\n                \"type\"\
+          : \"string\",\n                \"description\": (\n                    \"\
+          Detailed description of the user's issue based only on the user query and\
+          \ relevant chat history. \"\n                    \"Preserve location, severity,\
+          \ timing, and context when provided. Use exact string 'missing' if unavailable.\"\
+          \n                ),\n            },\n            \"type\": {\n        \
+          \        \"type\": \"string\",\n                \"enum\": [\n          \
+          \          \"In-unit equipment issue\",\n                    \"In-unit structural\
+          \ issue\",\n                    \"Common element issue\",\n            \
+          \        \"Multiple units\",\n                    \"missing\",\n       \
+          \         ],\n                \"description\": (\n                    \"\
+          Classify into exactly one allowed value only when clearly supported. \"\n\
+          \                    \"Use 'missing' if not clearly supported by query/history.\"\
+          \n                ),\n            },\n            \"issueArea\": {\n   \
+          \             \"type\": \"string\",\n                \"enum\": [\n     \
+          \               \"Kitchen\",\n                    \"Bathroom\",\n      \
+          \              \"Living Room\",\n                    \"Bedroom\",\n    \
+          \                \"Balcony\",\n                    \"Ceiling\",\n      \
+          \              \"Roof\",\n                    \"Basement\",\n          \
+          \          \"Hallway\",\n                    \"Stairway\",\n           \
+          \         \"Parking\",\n                    \"Storage\",\n             \
+          \       \"Lobby\",\n                    \"missing\",\n                ],\n\
+          \                \"description\": (\n                    \"Select the matching\
+          \ area only when clearly supported by query/history. \"\n              \
+          \      \"Use exact string 'missing' if the area cannot be parsed.\"\n  \
+          \              ),\n            },\n            \"relatedIdentities\": {\n\
+          \                \"type\": \"array\",\n                \"description\":\
+          \ (\n                    \"Mongo service request relatedIdentities. Include\
+          \ the validated unit identity and resident identities \"\n             \
+          \       \"from the unit/resident lookup. Use an empty array only when unit\
+          \ validation has not happened yet.\"\n                ),\n             \
+          \   \"items\": {\n                    \"type\": \"object\",\n          \
+          \          \"additionalProperties\": True,\n                    \"required\"\
+          : [\"identityType\", \"identityId\", \"displayName\"],\n               \
+          \     \"properties\": {\n                        \"identityType\": {\n \
+          \                           \"type\": \"string\",\n                    \
+          \        \"enum\": [\"building\", \"unit\", \"resident\", \"user\", \"missing\"\
+          ],\n                        },\n                        \"identityId\":\
+          \ {\n                            \"type\": \"string\",\n               \
+          \             \"description\": \"Stable DB id for the related identity.\
+          \ Use 'missing' if unavailable.\",\n                        },\n       \
+          \                 \"displayName\": {\n                            \"type\"\
+          : \"string\",\n                            \"description\": \"Human-readable\
+          \ identity label, such as Unit 101 or resident name.\",\n              \
+          \          },\n                        \"roleName\": {\n               \
+          \             \"type\": \"string\",\n                            \"description\"\
+          : \"Optional role/name from MongoBuildingIdentity or resident lookup, such\
+          \ as resident.\",\n                        },\n                        \"\
+          email\": {\n                            \"type\": \"string\",\n        \
+          \                    \"description\": \"Optional resident email when available\
+          \ from resident lookup.\",\n                        },\n               \
+          \     },\n                },\n            },\n        },\n    }\n    return\
+          \ {\"sr_schema\": json.dumps(SERVICE_REQUEST_DRAFT_SCHEMA)}\n"
         code_language: python3
         outputs:
           sr_schema:
@@ -2521,20 +2503,37 @@ workflow:
       width: 242
       zIndex: 0
     - data:
-        code: "\nimport re\n\n\ndef extract_unit_number(user_query: str) -> str |\
-          \ None:\n\n    patterns = [\n        # Unit 1203, unit #1203, suite 12B,\
-          \ apt 3A\n        r\"\\b(?:unit|suite|apt|apartment|room)\\s*(?:#|no\\.?|number)?\\\
-          s*([A-Za-z]?\\d+[A-Za-z]?)\\b\",\n\n        # #1203\n        r\"\\#\\s*([A-Za-z]?\\\
-          d+[A-Za-z]?)\\b\",\n\n        # 1203 unit, 3A apartment\n        r\"\\b([A-Za-z]?\\\
-          d+[A-Za-z]?)\\s*(?:unit|suite|apt|apartment|room)\\b\",\n    ]\n\n    for\
-          \ pattern in patterns:\n        match = re.search(pattern, user_query, flags=re.IGNORECASE)\n\
-          \        if match:\n            return match.group(1).upper()\n\n    raise\
-          \ ValueError(\"No unit number found in user query.\")\n\n\ndef main(user_query:\
-          \ str) -> dict:\n    return {\n        \"unitNumber\": extract_unit_number(user_query)\n\
-          \    }"
+        code: "import re\n\n\ndef clean_unit(value: str | None) -> str:\n    if not\
+          \ value:\n        return \"\"\n    return re.sub(r\"[^A-Za-z0-9]\", \"\"\
+          , str(value)).upper()\n\n\ndef clean_building(value: str | None) -> str:\n\
+          \    if not value:\n        return \"\"\n    text = str(value).strip(\"\
+          \ ,.;:-\")\n    text = re.sub(r\"\\s+\", \" \", text)\n    return text\n\
+          \n\ndef first_match(patterns: list[str], text: str, cleaner) -> str:\n \
+          \   for pattern in patterns:\n        match = re.search(pattern, text, re.IGNORECASE)\n\
+          \        if match:\n            value = cleaner(match.group(1))\n      \
+          \      if value:\n                return value\n    return \"\"\n\n\ndef\
+          \ extract_unit_number(user_query: str) -> str:\n    patterns = [\n     \
+          \   # Unit 1203, unit #1203, suite 12B, apt 3A\n        r\"\\b(?:unit|apt|apartment|suite)\\\
+          s*#?\\s*([A-Za-z]?\\d+[A-Za-z]?)\\b\",\n        # #1203\n        r\"#\\\
+          s*([A-Za-z]?\\d+[A-Za-z]?)\\b\",\n        # 1203 unit, 3A apartment\n  \
+          \      r\"\\b([A-Za-z]?\\d+[A-Za-z]?)\\s*(?:unit|apt|apartment|suite)\\\
+          b\",\n    ]\n    return first_match(patterns, user_query, clean_unit)\n\n\
+          \ndef extract_building_name(user_query: str) -> str:\n    patterns = [\n\
+          \        # building Maple Tower unit 101\n        r\"\\b(?:building|bldg|property|tower)\\\
+          s*(?:name\\s*)?(?:is\\s*)?([A-Za-z][A-Za-z0-9 .&'’-]{1,80}?)(?=\\s+(?:unit|apt|apartment|suite)\\\
+          b|\\s+#|[,.;]|$)\",\n        # at building Maple Tower, in property Maple\
+          \ Tower\n        r\"\\b(?:at|in|for)\\s+(?:building|bldg|property|tower)\\\
+          s+([A-Za-z][A-Za-z0-9 .&'’-]{1,80}?)(?=\\s+(?:unit|apt|apartment|suite)\\\
+          b|\\s+#|[,.;]|$)\",\n    ]\n    return first_match(patterns, user_query,\
+          \ clean_building)\n\n\ndef main(user_query: str) -> dict:\n    text = user_query\
+          \ or \"\"\n    return {\n        \"unitNumber\": extract_unit_number(text),\n\
+          \        \"buildingName\": extract_building_name(text),\n    }\n"
         code_language: python3
         error_strategy: fail-branch
         outputs:
+          buildingName:
+            children: null
+            type: string
           unitNumber:
             children: null
             type: string
@@ -2574,21 +2573,36 @@ workflow:
         prompt_template:
         - id: 38ff4a81-cf73-40ad-9056-59d5f7650831
           role: system
-          text: 'Extract the residential unit number from the user message.
+          text: 'Extract the residential unit number and building name from the user
+            message.
 
 
-            Return only the unit number. Do not include explanations.
+            Return structured JSON only.
+
+
+            Fields:
+
+            - unitNumber: the residential unit number only, such as "1203", "4B",
+            or "12A". If the unit number is not clearly present, return an empty string.
+
+            - buildingName: the building/property/tower name only. If the building
+            name is not clearly present, return an empty string.
+
+
+            Do not guess either field. Do not include explanations.
 
 
             Examples:
 
-            - "My sink is leaking in unit 1203" -> 1203
+            - "My sink is leaking in unit 1203 at Maple Tower" -> {"unitNumber":"1203","buildingName":"Maple
+            Tower"}
 
-            - "Bathroom issue at suite 4B" -> 4B
+            - "Bathroom issue at suite 4B in building Demo Building" -> {"unitNumber":"4B","buildingName":"Demo
+            Building"}
 
-            - "The heater is broken in apartment 905" -> 905
+            - "The heater is broken in apartment 905" -> {"unitNumber":"905","buildingName":""}
 
-            - "There is noise coming from 12A" -> 12A'
+            - "There is noise coming from 12A at Northview" -> {"unitNumber":"12A","buildingName":"Northview"}'
         - id: ebe28c00-67ff-40b1-a2bf-0eef4d404ecb
           role: user
           text: 'User message:
@@ -2599,6 +2613,10 @@ workflow:
           schema:
             additionalProperties: false
             properties:
+              buildingName:
+                description: null
+                enum: null
+                type: string
               found:
                 description: Whether a unit number was found in the user message.
                 type: boolean
@@ -2618,11 +2636,11 @@ workflow:
       height: 87
       id: '1787169860523'
       position:
-        x: 3500
-        y: 428.9833333333333
+        x: 3553.7740388240763
+        y: 390.27575612809215
       positionAbsolute:
-        x: 3500
-        y: 428.9833333333333
+        x: 3553.7740388240763
+        y: 390.27575612809215
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -2630,36 +2648,53 @@ workflow:
       width: 242
       zIndex: 0
     - data:
-        code: "ALLOWED_UNITS = {\n    \"101\": {\n        \"unitId\": \"unit_101\"\
-          ,\n        \"buildingId\": \"building_demo\",\n        \"displayName\":\
-          \ \"Unit 101\",\n        \"residents\": [\n            {\n             \
-          \   \"name\": \"Alice Chen\",\n                \"email\": \"alice.chen@example.com\"\
-          ,\n                \"role\": \"resident\"\n            }\n        ]\n  \
-          \  }\n}\n\n\ndef normalize_unit_number(unitNumber):\n    if unitNumber is\
-          \ None:\n        return \"\"\n\n    unit = str(unitNumber).strip()\n   \
-          \ if not unit:\n        return \"\"\n\n    lower = unit.lower()\n    for\
+        code: "import json\n\nALLOWED_UNITS = {\n    \"101\": {\n        \"unitId\"\
+          : \"unit_101\",\n        \"buildingId\": \"building_demo\",\n        \"\
+          displayName\": \"Unit 101\",\n        \"residents\": [\n            {\n\
+          \                \"name\": \"Alice Chen\",\n                \"email\": \"\
+          alice.chen@example.com\",\n                \"role\": \"resident\"\n    \
+          \        }\n        ]\n    }\n}\n\n\ndef normalize_unit_number(unitNumber):\n\
+          \    if unitNumber is None:\n        return \"\"\n    unit = str(unitNumber).strip()\n\
+          \    if not unit:\n        return \"\"\n    lower = unit.lower()\n    for\
           \ prefix in (\"unit\", \"apt\", \"apartment\", \"suite\", \"#\"):\n    \
           \    lower = lower.replace(prefix, \" \")\n    normalized = \"\".join(ch\
           \ for ch in lower if ch.isalnum())\n    return normalized.upper()\n\n\n\
-          def main(unitNumber=None):\n    unit_number = normalize_unit_number(unitNumber)\n\
-          \n    if not unit_number:\n        payload = {\n            \"found\": False,\n\
-          \            \"reason\": \"missing_unit_number\",\n            \"unitNumber\"\
-          : \"\",\n            \"message\": \"Unit number is missing.\"\n        }\n\
-          \        return {\n            \"unitResidents\": payload,\n           \
-          \ \"unitFound\": \"false\",\n            \"unitCheckMessage\": payload[\"\
-          message\"]\n        }\n\n    unit = ALLOWED_UNITS.get(unit_number)\n   \
-          \ if unit is None:\n        payload = {\n            \"found\": False,\n\
-          \            \"reason\": \"unit_not_found\",\n            \"unitNumber\"\
-          : unit_number,\n            \"message\": f\"No residents were found for\
-          \ unit {unit_number}.\"\n        }\n        return {\n            \"unitResidents\"\
-          : payload,\n            \"unitFound\": \"false\",\n            \"unitCheckMessage\"\
-          : payload[\"message\"]\n        }\n\n    payload = {\n        \"found\"\
-          : True,\n        \"unitNumber\": unit_number,\n        \"unit\": unit,\n\
-          \        \"message\": f\"Residents found for unit {unit_number}.\"\n   \
-          \ }\n    return {\n        \"unitResidents\": payload,\n        \"unitFound\"\
-          : \"true\",\n        \"unitCheckMessage\": payload[\"message\"]\n    }\n"
+          def output(payload):\n    building_id = \"\"\n    unit = payload.get(\"\
+          unit\") if isinstance(payload, dict) else None\n    if isinstance(unit,\
+          \ dict):\n        building_id = str(unit.get(\"buildingId\") or \"\").strip()\n\
+          \n    unit_found = bool(payload.get(\"found\"))\n    building_clear = unit_found\
+          \ and bool(building_id)\n\n    if unit_found and not building_clear:\n \
+          \       payload[\"reason\"] = \"building_unclear\"\n        payload[\"message\"\
+          ] = f\"I found unit {payload.get('unitNumber', '')}, but I need the building\
+          \ before creating the service request draft.\"\n\n    return {\n       \
+          \ \"unitResidents\": payload,\n        \"unitResidentsJson\": json.dumps(payload),\n\
+          \        \"unitFound\": \"true\" if unit_found else \"false\",\n       \
+          \ \"buildingId\": building_id,\n        \"buildingClear\": \"true\" if building_clear\
+          \ else \"false\",\n        \"unitCheckMessage\": payload.get(\"message\"\
+          , \"\"),\n        \"buildingCheckMessage\": \"Building is clear.\" if building_clear\
+          \ else payload.get(\"message\", \"Building is missing or unclear.\")\n \
+          \   }\n\n\ndef main(unitNumber=None):\n    unit_number = normalize_unit_number(unitNumber)\n\
+          \n    if not unit_number:\n        return output({\n            \"found\"\
+          : False,\n            \"reason\": \"missing_unit_number\",\n           \
+          \ \"unitNumber\": \"\",\n            \"message\": \"Unit number is missing.\"\
+          \n        })\n\n    unit = ALLOWED_UNITS.get(unit_number)\n    if unit is\
+          \ None:\n        return output({\n            \"found\": False,\n      \
+          \      \"reason\": \"unit_not_found\",\n            \"unitNumber\": unit_number,\n\
+          \            \"message\": f\"No residents were found for unit {unit_number}.\"\
+          \n        })\n\n    return output({\n        \"found\": True,\n        \"\
+          unitNumber\": unit_number,\n        \"unit\": unit,\n        \"message\"\
+          : f\"Residents found for unit {unit_number}.\"\n    })\n"
         code_language: python3
         outputs:
+          buildingCheckMessage:
+            children: null
+            type: string
+          buildingClear:
+            children: null
+            type: string
+          buildingId:
+            children: null
+            type: string
           unitCheckMessage:
             children: null
             type: string
@@ -2669,6 +2704,9 @@ workflow:
           unitResidents:
             children: null
             type: object
+          unitResidentsJson:
+            children: null
+            type: string
         selected: false
         title: Check Unit Get Residents
         type: code
@@ -2703,12 +2741,19 @@ workflow:
             variable_selector:
             - '1787184673597'
             - unitNumber
+          - comparison_operator: not empty
+            id: 16911e77-1fce-4463-8e50-f22ece0beebd
+            value: ''
+            varType: string
+            variable_selector:
+            - '1787184673597'
+            - buildingName
           id: 'true'
           logical_operator: and
         selected: false
         title: Missing unit number?
         type: if-else
-      height: 139
+      height: 181
       id: '1787170097812'
       position:
         x: 4204
@@ -2723,12 +2768,12 @@ workflow:
       width: 242
       zIndex: 0
     - data:
-        answer: Can you please provide the unit number of this service request?
+        answer: '{{#1787184673597.missingLocationMessage#}}'
         selected: false
         title: Answer 13
         type: answer
         variables: []
-      height: 117
+      height: 102
       id: '1787170146740'
       position:
         x: 4566
@@ -2743,42 +2788,65 @@ workflow:
       width: 242
       zIndex: 0
     - data:
-        code: "import json\nimport re\n\n\ndef clean_unit_number(value) -> str:\n\
-          \    if value is None:\n        return \"\"\n    text = str(value).strip()\n\
-          \    if not text:\n        return \"\"\n    text = text.upper()\n    for\
-          \ prefix in (\"UNIT\", \"APT\", \"APARTMENT\", \"SUITE\"):\n        text\
-          \ = text.replace(prefix, \" \")\n    return \"\".join(ch for ch in text\
-          \ if ch.isalnum())\n\n\ndef parse_jsonish(value):\n    if value is None:\n\
-          \        return {}\n    if isinstance(value, dict):\n        return value\n\
-          \    if isinstance(value, str):\n        text = value.strip()\n        if\
-          \ not text:\n            return {}\n        try:\n            parsed = json.loads(text)\n\
-          \            return parsed if isinstance(parsed, dict) else {}\n       \
-          \ except Exception:\n            return {}\n    return {}\n\n\ndef unit_from_active_task(activeTask):\n\
-          \    data = parse_jsonish(activeTask)\n\n    # active_task may be saved\
-          \ as the full response envelope or as task_state directly.\n    task_state\
-          \ = data.get(\"task_state\") if isinstance(data.get(\"task_state\"), dict)\
-          \ else data\n    resolved = task_state.get(\"resolved_context\", {}) if\
-          \ isinstance(task_state, dict) else {}\n\n    for key in (\"unit_number\"\
-          , \"unitNumber\"):\n        unit = clean_unit_number(resolved.get(key) if\
-          \ isinstance(resolved, dict) else None)\n        if unit:\n            return\
-          \ unit\n\n    # Backward-compatible fallback for older saved drafts.\n \
-          \   for key in (\"unit_number\", \"unitNumber\"):\n        unit = clean_unit_number(task_state.get(key)\
-          \ if isinstance(task_state, dict) else None)\n        if unit:\n       \
-          \     return unit\n\n    return \"\"\n\n\ndef main(regexUnitNumber=None,\
-          \ llmUnitNumber=None, llmFound=False, activeTask=None):\n    regex_unit\
-          \ = clean_unit_number(regexUnitNumber)\n    if regex_unit:\n        return\
-          \ {\"unitNumber\": regex_unit}\n\n    if llmFound:\n        llm_unit = clean_unit_number(llmUnitNumber)\n\
-          \        if llm_unit:\n            return {\"unitNumber\": llm_unit}\n\n\
-          \    active_unit = unit_from_active_task(activeTask)\n    if active_unit:\n\
-          \        return {\"unitNumber\": active_unit}\n\n    return {\"unitNumber\"\
-          : \"\"}\n"
+        code: "import json\nimport re\n\n\ndef clean_unit_number(value):\n    if value\
+          \ is None:\n        return \"\"\n    text = str(value).strip()\n    if not\
+          \ text:\n        return \"\"\n    return re.sub(r\"[^A-Za-z0-9]\", \"\"\
+          , text).upper()\n\n\ndef clean_text(value):\n    if value is None:\n   \
+          \     return \"\"\n    text = str(value).strip(\" ,.;:-\")\n    text = re.sub(r\"\
+          \\s+\", \" \", text)\n    return text\n\n\ndef as_dict(value):\n    if isinstance(value,\
+          \ dict):\n        return value\n    if isinstance(value, str) and value.strip():\n\
+          \        try:\n            parsed = json.loads(value)\n            return\
+          \ parsed if isinstance(parsed, dict) else {}\n        except Exception:\n\
+          \            return {}\n    return {}\n\n\ndef first_non_empty(*values):\n\
+          \    for value in values:\n        text = clean_text(value)\n        if\
+          \ text:\n            return text\n    return \"\"\n\n\ndef missing_location_message(unit_number,\
+          \ building_name):\n    missing = []\n    if not unit_number:\n        missing.append(\"\
+          unit number\")\n    if not building_name:\n        missing.append(\"building\
+          \ name\")\n\n    if not missing:\n        return \"\"\n    if len(missing)\
+          \ == 1:\n        return f\"Please provide the {missing[0]} for this service\
+          \ request.\"\n    return \"Please provide the building name and unit number\
+          \ for this service request.\"\n\n\ndef main(regexUnitNumber=None, llmUnitNumber=None,\
+          \ regexBuildingName=None, llmStructuredOutput=None):\n    llm_output = as_dict(llmStructuredOutput)\n\
+          \n    unit_number = clean_unit_number(first_non_empty(\n        regexUnitNumber,\n\
+          \        llmUnitNumber,\n        llm_output.get(\"unitNumber\"),\n    ))\n\
+          \    building_name = first_non_empty(\n        regexBuildingName,\n    \
+          \    llm_output.get(\"buildingName\"),\n    )\n\n    return {\n        \"\
+          unitNumber\": unit_number,\n        \"buildingName\": building_name,\n \
+          \       \"missingLocationMessage\": missing_location_message(unit_number,\
+          \ building_name),\n    }\n"
         code_language: python3
+        desc: ''
         outputs:
+          buildingName:
+            children: null
+            type: string
+          missingLocationMessage:
+            children: null
+            type: string
           unitNumber:
             children: null
             type: string
         selected: false
-        title: Normalize Unit Extraction Result
+        title: 'import jsonimport redef clean_unit_number(value):    if value is None:        return
+          ""    text = str(value).strip()    if not text:        return ""    return
+          re.sub(r"[^A-Za-z0-9]", "", text).upper()def clean_text(value):    if value
+          is None:        return ""    text = str(value).strip(" ,.;:-")    text =
+          re.sub(r"\s+", " ", text)    return textdef as_dict(value):    if isinstance(value,
+          dict):        return value    if isinstance(value, str) and value.strip():        try:            parsed
+          = json.loads(value)            return parsed if isinstance(parsed, dict)
+          else {}        except Exception:            return {}    return {}def first_non_empty(*values):    for
+          value in values:        text = clean_text(value)        if text:            return
+          text    return ""def missing_location_message(unit_number, building_name):    missing
+          = []    if not unit_number:        missing.append("unit number")    if not
+          building_name:        missing.append("building name")    if not missing:        return
+          ""    if len(missing) == 1:        return f"Please provide the {missing[0]}
+          for this service request."    return "Please provide the building name and
+          unit number for this service request."def main(regexUnitNumber=None, llmUnitNumber=None,
+          regexBuildingName=None, llmStructuredOutput=None):    llm_output = as_dict(llmStructuredOutput)    unit_number
+          = clean_unit_number(first_non_empty(        regexUnitNumber,        llmUnitNumber,        llm_output.get("unitNumber"),    ))    building_name
+          = first_non_empty(        regexBuildingName,        llm_output.get("buildingName"),    )    return
+          {        "unitNumber": unit_number,        "buildingName": building_name,        "missingLocationMessage":
+          missing_location_message(unit_number, building_name),    }'
         type: code
         variables:
         - value_selector:
@@ -2793,16 +2861,15 @@ workflow:
           value_type: object
           variable: llmUnitNumber
         - value_selector:
+          - '1787167897463'
+          - buildingName
+          value_type: string
+          variable: regexBuildingName
+        - value_selector:
           - '1787169860523'
           - structured_output
-          - found
           value_type: object
-          variable: llmFound
-        - value_selector:
-          - conversation
-          - active_task
-          value_type: string
-          variable: activeTask
+          variable: llmStructuredOutput
       height: 51
       id: '1787184673597'
       position:
@@ -2818,23 +2885,7 @@ workflow:
       width: 242
       zIndex: 0
     - data:
-        items:
-        - input_type: constant
-          operation: set
-          value: "{\n  \"message\": \"Can you please provide the unit number of this\
-            \ service request?\",\n  \"status\": \"needs_more_info\",\n  \"task_state\"\
-            : {\n    \"task_type\": \"service_request.create_draft\",\n    \"status\"\
-            : \"needs_more_info\",\n    \"domain\": \"service_request\",\n    \"operation\"\
-            : \"create_draft\",\n    \"stage\": \"collecting_required_info\",\n  \
-            \  \"missing_fields\": [\n      \"unit_number\"\n    ],\n    \"warnings\"\
-            : [\n      \"Unit number is required before generating a service request\
-            \ draft.\"\n    ],\n    \"next_action\": \"fill_missing_fields\",\n  \
-            \  \"resolved_context\": {\n      \"unit_number\": \"missing\",\n    \
-            \  \"unit_validated\": \"false\",\n      \"residents_found\": \"false\"\
-            \n    },\n    \"payload\": {}\n  }\n}"
-          variable_selector:
-          - conversation
-          - active_task
+        items: []
         selected: false
         title: Set Active Task Missing Unit
         type: assigner
@@ -2894,7 +2945,7 @@ workflow:
         title: Save Active Task
         type: assigner
         version: '2'
-      height: 84
+      height: 83
       id: '1787237470503'
       position:
         x: 5612
@@ -2909,12 +2960,16 @@ workflow:
       width: 242
       zIndex: 0
     - data:
-        answer: '{{#1786994470028.structured_output#}}'
+        answer: '{{#1786994470028.structured_output.message#}}
+
+          Displayed card:
+
+          {{#1786994470028.structured_output.task_state.payload#}}'
         selected: false
         title: Answer Create JSON
         type: answer
         variables: []
-      height: 84
+      height: 138
       id: '1787237563608'
       position:
         x: 5954
@@ -2939,12 +2994,19 @@ workflow:
             variable_selector:
             - '1787170035990'
             - unitFound
+          - comparison_operator: contains
+            id: d9da0202-a10d-46fc-821d-243f76cc79c5
+            value: 'true'
+            varType: string
+            variable_selector:
+            - '1787170035990'
+            - buildingClear
           id: 'true'
           logical_operator: and
         selected: false
         title: IF/ELSE 6
         type: if-else
-      height: 172
+      height: 197
       id: '1787239915406'
       position:
         x: 4908
@@ -2964,7 +3026,7 @@ workflow:
         title: Answer Unit Not Found
         type: answer
         variables: []
-      height: 103
+      height: 102
       id: '1787240291995'
       position:
         x: 5270
@@ -3239,7 +3301,7 @@ workflow:
           max_retries: 3
           retry_enabled: true
           retry_interval: 1000
-        selected: false
+        selected: true
         structured_output:
           schema:
             additionalProperties: false
@@ -3316,19 +3378,19 @@ workflow:
       height: 117
       id: llm
       position:
-        x: 1368
-        y: 662.0277777777777
+        x: 1410.5543695701876
+        y: 658.6787980109738
       positionAbsolute:
-        x: 1368
-        y: 662.0277777777777
-      selected: false
+        x: 1410.5543695701876
+        y: 658.6787980109738
+      selected: true
       sourcePosition: right
       targetPosition: left
       type: custom
       width: 242
       zIndex: 0
     viewport:
-      x: -3525.346923828125
-      y: 0
-      zoom: 0.7
+      x: -211.12703456930763
+      y: 169.06365743121853
+      zoom: 0.5184
   rag_pipeline_variables: []
