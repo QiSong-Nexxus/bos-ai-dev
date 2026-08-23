@@ -64,6 +64,7 @@ def main() -> None:
 
     print("BuildingOS Agent")
     print(f"Model: {settings.gemini_model}")
+    print(f"Scope model: {settings.scope_model}")
     print("Type a request, or type 'exit' to quit.")
 
     while True:

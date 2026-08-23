@@ -9,13 +9,14 @@ from bos_agent.runtime import create_demo_context
 class PlaceholderBackendTests(unittest.TestCase):
     def setUp(self) -> None:
         self.backend = PlaceholderBackend()
+        self.service = self.backend.service_requests
         self.context = create_demo_context(
             self.backend,
             conversation_id="test_conversation",
         )
 
     def test_resolves_common_area_without_unit(self) -> None:
-        result = self.backend.resolve_location(
+        result = self.service.resolve_service_location(
             self.context,
             building_reference="Maple Heights",
             unit_numbers=[],
@@ -27,13 +28,13 @@ class PlaceholderBackendTests(unittest.TestCase):
         self.assertEqual(result["data"]["units"], [])
 
     def test_resolves_unit_and_rejects_wrong_building(self) -> None:
-        found = self.backend.resolve_location(
+        found = self.service.resolve_service_location(
             self.context,
             building_reference="Lakeview Residences",
             unit_numbers=["1205"],
             location_kind="unit",
         )
-        missing = self.backend.resolve_location(
+        missing = self.service.resolve_service_location(
             self.context,
             building_reference="Maple Heights",
             unit_numbers=["1205"],
@@ -45,17 +46,17 @@ class PlaceholderBackendTests(unittest.TestCase):
         self.assertFalse(missing["ok"])
         self.assertEqual(
             missing["error"]["code"],
-            "UNIT_NOT_FOUND_OR_INACCESSIBLE",
+            "LOCATION_NOT_FOUND_OR_INACCESSIBLE",
         )
 
-    def test_validates_and_creates_confirmed_service_request(self) -> None:
-        location = self.backend.resolve_location(
+    def test_validates_and_renders_ui_draft_without_product_mutation(self) -> None:
+        location = self.service.resolve_service_location(
             self.context,
             building_reference="Maple Heights",
             unit_numbers=["101"],
             location_kind="unit",
         )
-        validation = self.backend.validate_proposal(
+        validation = self.service.validate_service_request_draft(
             self.context,
             collected_fields={
                 "title": "Leaking kitchen sink",
@@ -66,39 +67,32 @@ class PlaceholderBackendTests(unittest.TestCase):
             location_receipt=location["data"]["location_receipt"],
             requirements_version=SERVICE_REQUEST_REQUIREMENTS["version"],
         )
-        proposal = self.backend.upsert_proposal(
+        rendered = self.service.render_service_request_draft(
             self.context,
-            proposal_id=None,
-            expected_version=None,
+            operation="create_draft",
             validation_receipt=validation["data"]["validation_receipt"],
-            idempotency_key="proposal-test",
-        )
-        proposal_data = proposal["data"]["proposal"]
-        created = self.backend.create_service_request(
-            self.context,
-            proposal_id=proposal_data["object_id"],
-            expected_proposal_version=proposal_data["version"],
-            confirmation=proposal["data"]["_confirmation"],
-            idempotency_key="create-test",
+            draft_id="draft_sr_test",
+            version=1,
         )
 
         self.assertTrue(validation["ok"])
-        self.assertTrue(proposal["ok"])
-        self.assertTrue(created["ok"])
+        self.assertTrue(rendered["ok"])
         self.assertEqual(
-            created["data"]["service_request"]["buildingId"],
+            rendered["data"]["draft"]["fields"]["location"]["building"]["id"],
             "BLDG-001",
         )
-        self.assertEqual(created["data"]["service_request"]["status"], "draft")
+        self.assertEqual(rendered["data"]["draft"]["lifecycle"], "ui_draft")
+        self.assertFalse(hasattr(self.backend, "create_service_request"))
+        self.assertFalse(hasattr(self.service, "create_service_request"))
 
     def test_validation_returns_actionable_missing_fields(self) -> None:
-        location = self.backend.resolve_location(
+        location = self.service.resolve_service_location(
             self.context,
             building_reference="Maple Heights",
             unit_numbers=[],
             location_kind="building",
         )
-        result = self.backend.validate_proposal(
+        result = self.service.validate_service_request_draft(
             self.context,
             collected_fields={"title": "Lobby leak"},
             location_receipt=location["data"]["location_receipt"],
@@ -112,20 +106,16 @@ class PlaceholderBackendTests(unittest.TestCase):
             ["requestDetails", "type", "issueArea"],
         )
 
-    def test_update_uses_optimistic_concurrency(self) -> None:
-        object_id = "sr_01K2ABCDEF123456789"
-        loaded = self.backend.read_service_request(self.context, object_id)
-        conflict = self.backend.update_service_request(
-            self.context,
-            object_id=object_id,
-            expected_version=loaded["data"]["version"] + 1,
-            changes={"title": "Updated title"},
-            location_receipt=None,
-            idempotency_key="conflict-test",
+    def test_requirements_expose_draft_operations_only(self) -> None:
+        created = self.service.get_service_request_requirements("create_draft")
+        edited = self.service.get_service_request_requirements("edit_draft")
+        persisted = self.service.get_service_request_requirements(
+            "create_service_request"
         )
 
-        self.assertFalse(conflict["ok"])
-        self.assertEqual(conflict["error"]["code"], "VERSION_CONFLICT")
+        self.assertTrue(created["ok"])
+        self.assertTrue(edited["ok"])
+        self.assertFalse(persisted["ok"])
 
 
 if __name__ == "__main__":

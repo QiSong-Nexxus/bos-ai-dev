@@ -21,10 +21,8 @@ def create_demo_context(
         permitted_building_ids=frozenset({"BLDG-001", "BLDG-002"}),
         capabilities=frozenset(
             {
-                "service_request.create_proposal",
-                "service_request.edit_proposal",
-                "service_request.create_service_request",
-                "service_request.edit_service_request",
+                "service_request.create_draft",
+                "service_request.edit_draft",
             }
         ),
         backend=backend,

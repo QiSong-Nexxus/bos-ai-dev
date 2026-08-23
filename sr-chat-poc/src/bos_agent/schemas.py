@@ -12,6 +12,7 @@ from typing_extensions import TypedDict
 
 
 RequestType = Literal["business_assistant", "command_request"]
+ScopeRoute = Literal["in_scope", "active_task_continuation", "out_of_scope"]
 TaskStatus = Literal[
     "collecting",
     "awaiting_user_input",
@@ -19,13 +20,6 @@ TaskStatus = Literal[
     "completed",
     "cancelled",
 ]
-ServiceRequestOperation = Literal[
-    "create_proposal",
-    "edit_proposal",
-    "create_service_request",
-    "edit_service_request",
-]
-LocationKind = Literal["building", "unit", "multiple_units"]
 
 
 class StrictModel(BaseModel):
@@ -38,6 +32,10 @@ class TaskIntent(StrictModel):
     operation: str
 
 
+class ScopeDecision(StrictModel):
+    decision: ScopeRoute
+
+
 class TaskTarget(StrictModel):
     object_type: str
     object_id: str
@@ -45,10 +43,12 @@ class TaskTarget(StrictModel):
 
 
 class TaskArtifact(StrictModel):
-    kind: Literal["text", "service_request_proposal", "service_request"] | None = None
+    kind: Literal["text", "draft"] | None = None
     content: str | None = None
-    proposal_id: str | None = None
-    proposal_version: int | None = None
+    domain: str | None = None
+    draft_id: str | None = None
+    draft_version: int | None = None
+    draft: dict[str, Any] | None = None
     validation_receipt: str | None = None
 
 
@@ -66,17 +66,11 @@ class ActiveTask(StrictModel):
     artifact: TaskArtifact = Field(default_factory=TaskArtifact)
 
 
-class PendingConfirmation(StrictModel):
-    token: str
-    proposal_id: str
-    proposal_version: int
-
-
 class AgentState(TypedDict, total=False):
     messages: Annotated[list[AnyMessage], add_messages]
     active_task: dict[str, Any] | None
     active_task_revision: int
-    pending_confirmation: dict[str, Any] | None
+    scope_decision: ScopeRoute | None
     ui_events: list[dict[str, Any]]
 
 
@@ -95,8 +89,8 @@ class AgentRuntimeContext:
     visible_objects: tuple[dict[str, Any], ...] = ()
     selected_object_id: str | None = None
 
-    def has_capability(self, operation: str) -> bool:
-        return f"service_request.{operation}" in self.capabilities
+    def has_capability(self, capability: str) -> bool:
+        return capability in self.capabilities
 
     def prompt_view(self) -> dict[str, Any]:
         return {
@@ -109,4 +103,3 @@ class AgentRuntimeContext:
             "visible_objects": list(self.visible_objects),
             "selected_object_id": self.selected_object_id,
         }
-
