@@ -1,3 +1,5 @@
 .env
 .DS_Store
 **/tests/
+!sr-chat-poc/tests/
+!sr-chat-poc/tests/test_connection.py

@@ -1,7 +1,9 @@
 # BuildingOS Draft Agent POC
 
-This project implements an extensible LangGraph agent using Gemini 3.6 Flash. The
-agent provides property-management assistance and prepares reviewable UI drafts.
+This project implements an extensible multimodal LangGraph agent through OpenRouter.
+Qwen3.8 27B provides image/PDF understanding and tool use, Qwen3.6 35B A3B is its
+model fallback, and GPT-OSS 20B performs the low-cost scope classification. The agent
+provides property-management assistance and prepares reviewable UI drafts.
 
 Service Requests are the first registered draft domain. Invoice and communication
 drafts can be added as independent domain modules later.
@@ -36,7 +38,7 @@ The shared agent core does not know Service Request fields:
 Shared core
 ├── LangGraph agent/tool loop
 ├── low-token scope guard
-├── Gemini configuration
+├── OpenRouter model/provider configuration
 ├── authenticated runtime context
 ├── active-task continuity
 ├── domain registry
@@ -54,7 +56,7 @@ graph is built. Adding a domain does not require changing the graph loop.
 
 Key files:
 
-- `src/bos_agent/graph.py` — shared LangGraph and Gemini loop
+- `src/bos_agent/graph.py` — shared LangGraph and OpenRouter tool loop
 - `src/bos_agent/scope.py` — low-cost property-management scope classifier
 - `src/bos_agent/prompt.py` — domain-neutral workflow and safety rules
 - `src/bos_agent/schemas.py` — generic active-task and runtime state
@@ -94,24 +96,43 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Set `GOOGLE_API_KEY` in `.env`. `GEMINI_API_KEY` is also accepted. The default model
-is `gemini-3.6-flash`. `GEMINI_THINKING_LEVEL` accepts `minimal`, `low`, `medium`, or
-`high` and defaults to `medium`.
+Set `OPENROUTER_API_KEY` in `.env`. The default main model is
+`qwen/qwen3.8-27b`, with `qwen/qwen3.6-35b-a3b` as an API-level fallback. Main
+requests are restricted to Parasail, Venice, and CoreWeave and require providers
+that support every requested parameter. They are tried in that preference order.
+Data collection is denied and zero data retention is required.
 
-The pre-agent scope guard defaults to `gemini-3.5-flash-lite` with `minimal`
-thinking and a 64-token output ceiling. Configure it separately with:
+The pre-agent scope guard defaults to `openai/gpt-oss-20b`, with
+`openai/gpt-oss-120b` as its model fallback. It tries Parasail, Groq, and DeepInfra,
+uses low reasoning with a 256-token output ceiling, and has a separate 15-second
+timeout. Configure the stack with:
 
 ```dotenv
-SCOPE_MODEL=gemini-3.5-flash-lite
-SCOPE_THINKING_LEVEL=minimal
-SCOPE_MAX_OUTPUT_TOKENS=64
+OPENROUTER_MAIN_MODEL=qwen/qwen3.8-27b
+OPENROUTER_MAIN_FALLBACK_MODELS=qwen/qwen3.6-35b-a3b
+OPENROUTER_MAIN_REASONING_EFFORT=low
+OPENROUTER_MAIN_MAX_OUTPUT_TOKENS=4096
+OPENROUTER_MAIN_PROVIDERS=parasail,venice,coreweave
+OPENROUTER_SCOPE_MODEL=openai/gpt-oss-20b
+OPENROUTER_SCOPE_FALLBACK_MODELS=openai/gpt-oss-120b
+OPENROUTER_SCOPE_REASONING_EFFORT=low
+OPENROUTER_SCOPE_PROVIDERS=parasail,groq,deepinfra
+OPENROUTER_SCOPE_TIMEOUT_SECONDS=15
+OPENROUTER_PDF_ENGINE=mistral-ocr
 ```
+
+`OPENROUTER_PDF_ENGINE` accepts `mistral-ocr`, `cloudflare-ai`, or `native`.
+Mistral OCR handles scanned and visual PDFs and is billed separately by OpenRouter;
+Cloudflare AI provides free PDF-to-Markdown extraction. `native` only works with a
+model that accepts PDF files natively, so it is not appropriate for the default
+Qwen model.
 
 The guard receives only the latest query, registered domain keys, and—when
 applicable—the active task's status, domain, operation, and last question. It does
 not receive conversation history, collected fields, visible objects, the main system
-prompt, or tool schemas. Out-of-scope turns return a fixed response without invoking
-Gemini 3.6 Flash.
+prompt, file contents, or tool schemas. It receives attachment type/name metadata so
+an otherwise terse request with an image or PDF can be routed safely. Out-of-scope
+turns return a fixed response without invoking Qwen3.8 27B.
 
 ## Run
 
@@ -129,6 +150,18 @@ The terminal prints an `upsert_draft` UI event. Asking to change the title shoul
 produce another `upsert_draft` event with the same draft ID and a newer version.
 Nothing is saved or published by the agent.
 
+Queue one or more local images or PDFs before entering the request:
+
+```text
+/attach ./inspection-photo.jpg
+/attach ./inspection-report.pdf
+Create a Service Request draft from these inspection files.
+```
+
+The local POC accepts PDF, JPEG, PNG, WebP, and GIF files up to 20 MB each. Files are
+base64-encoded for the OpenRouter request and are never sent to the scope classifier.
+Use `/clear` to discard queued attachments.
+
 An unrelated query such as `Who won the hockey game?` should return only:
 
 ```text
@@ -140,11 +173,22 @@ The bundled fixture exposes Maple Heights (`BLDG-001`) and Lakeview Residences
 
 ## Test
 
-Tests use a deterministic model and do not call Gemini:
+Tests use a deterministic model and do not call OpenRouter:
 
 ```bash
 PYTHONPATH=src python -m unittest discover -s src/bos_agent/tests -v
 ```
+
+To run the live OpenRouter workflow and report the time spent in every CLI graph
+step, run:
+
+```bash
+python tests/test_connection.py
+```
+
+Pass a different prompt with `--query "..."` or emit a machine-readable report
+with `--json`. This diagnostic uses the configured OpenRouter account and may incur
+model usage charges; it is intentionally excluded from the offline unit-test suite.
 
 ## Add another draft domain
 

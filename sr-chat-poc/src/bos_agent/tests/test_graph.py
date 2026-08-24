@@ -5,10 +5,11 @@ import unittest
 from langchain.messages import AIMessage, HumanMessage, ToolMessage
 
 from bos_agent.backend import PlaceholderBackend
-from bos_agent.graph import build_agent_graph
+from bos_agent.graph import build_agent_graph, build_openrouter_model
 from bos_agent.runtime import create_demo_context
 from bos_agent.schemas import ScopeDecision
 from bos_agent.scope import OUT_OF_SCOPE_RESPONSE
+from bos_agent.scope import build_scope_classifier
 from bos_agent.settings import Settings
 
 
@@ -45,8 +46,50 @@ class AgentGraphTests(unittest.TestCase):
             self.backend,
             conversation_id="graph_test",
         )
-        self.settings = Settings(google_api_key="")
+        self.settings = Settings(openrouter_api_key="")
         self.scope_classifier = StaticScopeClassifier()
+
+    def test_openrouter_model_has_fallbacks_privacy_and_pdf_parser(self) -> None:
+        model = build_openrouter_model(Settings(openrouter_api_key="test-key"))
+
+        self.assertEqual(model.model_name, "qwen/qwen3.8-27b")
+        self.assertEqual(model.max_tokens, 4096)
+        self.assertEqual(model.request_timeout, 60_000)
+        self.assertEqual(
+            model.model_kwargs["models"],
+            ["qwen/qwen3.6-35b-a3b"],
+        )
+        self.assertEqual(
+            model.openrouter_provider["only"],
+            ["parasail", "venice", "coreweave"],
+        )
+        self.assertEqual(
+            model.openrouter_provider["order"],
+            ["parasail", "venice", "coreweave"],
+        )
+        self.assertEqual(model.openrouter_provider["data_collection"], "deny")
+        self.assertTrue(model.openrouter_provider["zdr"])
+        self.assertEqual(
+            model.plugins[0]["pdf"]["engine"],
+            "mistral-ocr",
+        )
+
+    def test_scope_model_has_model_fallback_short_timeout_and_no_sdk_retry(self) -> None:
+        classifier = build_scope_classifier(Settings(openrouter_api_key="test-key"))
+        model = classifier.first
+
+        self.assertEqual(model.request_timeout, 15_000)
+        self.assertEqual(model.max_retries, 0)
+        self.assertIsNone(model.client.sdk_configuration.retry_config)
+        self.assertEqual(
+            model.model_kwargs["models"],
+            ["openai/gpt-oss-120b"],
+        )
+        self.assertEqual(model.reasoning, {"effort": "low", "exclude": True})
+        self.assertEqual(
+            model.openrouter_provider["order"],
+            ["parasail", "groq", "deepinfra"],
+        )
 
     def test_graph_executes_a_read_tool_and_returns_to_model(self) -> None:
         model = SequencedModel(

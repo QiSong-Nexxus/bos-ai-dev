@@ -6,7 +6,7 @@ import json
 from typing import Any, Literal
 
 from langchain.messages import AIMessage, SystemMessage
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_openrouter import ChatOpenRouter
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.prebuilt import ToolNode, tools_condition
@@ -45,16 +45,30 @@ def _safe_tool_error(_: Exception) -> str:
     )
 
 
-def build_gemini_model(settings: Settings) -> ChatGoogleGenerativeAI:
-    """Create the configured Gemini chat model."""
+def build_openrouter_model(settings: Settings) -> ChatOpenRouter:
+    """Create the multimodal agent with provider and model failover."""
 
     settings.require_api_key()
-    return ChatGoogleGenerativeAI(
-        model=settings.gemini_model,
-        api_key=settings.google_api_key,
-        thinking_level=settings.gemini_thinking_level,
-        timeout=settings.gemini_timeout_seconds,
-        max_retries=settings.gemini_max_retries,
+    model_kwargs: dict[str, Any] = {}
+    if settings.main_fallback_models:
+        model_kwargs["models"] = list(settings.main_fallback_models)
+
+    return ChatOpenRouter(
+        model=settings.main_model,
+        api_key=settings.openrouter_api_key,
+        temperature=1.0,
+        max_tokens=settings.main_max_output_tokens,
+        reasoning={"effort": settings.main_reasoning_effort},
+        openrouter_provider=settings.provider_routing(),
+        model_kwargs=model_kwargs,
+        plugins=[
+            {
+                "id": "file-parser",
+                "pdf": {"engine": settings.pdf_engine},
+            }
+        ],
+        timeout=settings.timeout_seconds * 1000,
+        max_retries=settings.max_retries,
     )
 
 
@@ -73,7 +87,7 @@ def build_agent_graph(
 
     registry = domain_registry or DEFAULT_DOMAIN_REGISTRY
     agent_tools = [*CORE_TOOLS, *registry.tools]
-    chat_model = model or build_gemini_model(settings)
+    chat_model = model or build_openrouter_model(settings)
     classifier = scope_classifier or build_scope_classifier(settings)
     model_with_tools = chat_model.bind_tools(agent_tools)
 
