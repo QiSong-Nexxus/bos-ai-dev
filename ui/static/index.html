@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f2ec" />
+    <title>BuildingOS Agent Lab</title>
+    <meta name="description" content="Local test interface for the BuildingOS draft agent." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div>
+            <p>BuildingOS</p>
+            <h1>Agent Lab</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="status" id="connectionStatus"><span></span> Connecting</div>
+          <button class="icon-button" id="newChatButton" title="Start a new conversation" aria-label="Start a new conversation">
+            <span>＋</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="chat-panel" aria-label="Agent conversation">
+          <div class="chat-heading">
+            <div>
+              <p class="eyebrow">Test console</p>
+              <h2>Service Request assistant</h2>
+            </div>
+            <div class="model-pill" id="modelName">Loading model…</div>
+          </div>
+
+          <div class="messages" id="messages" aria-live="polite">
+            <article class="message assistant welcome-message">
+              <div class="avatar">B</div>
+              <div class="message-body">
+                <div class="message-meta"><strong>BuildingOS Agent</strong><span>Ready</span></div>
+                <p>I can help you prepare and revise property-management drafts. Try describing a maintenance issue and its location.</p>
+                <div class="suggestions">
+                  <button data-prompt="Create a Service Request draft for a leaking kitchen sink in unit 101 at Maple Heights.">Leaking sink · Unit 101</button>
+                  <button data-prompt="Draft a Service Request for a broken lobby light at Lakeview Residences.">Broken lobby light</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="composer-wrap">
+            <div class="attachment-list" id="attachmentList"></div>
+            <form class="composer" id="composer">
+              <input id="fileInput" type="file" accept="application/pdf,image/jpeg,image/png,image/webp,image/gif" multiple hidden />
+              <button type="button" class="attach-button" id="attachButton" aria-label="Attach image or PDF" title="Attach image or PDF">
+                <span aria-hidden="true">⌁</span>
+              </button>
+              <textarea id="messageInput" rows="1" placeholder="Describe a request or ask a follow-up…" aria-label="Message"></textarea>
+              <div class="send-area">
+                <span class="shortcut">⌘ ↵</span>
+                <button class="send-button" id="sendButton" type="submit" aria-label="Send message"><span>↑</span></button>
+              </div>
+            </form>
+            <p class="composer-note">Drafts are prepared for review only. The agent cannot save or publish them.</p>
+          </div>
+        </section>
+
+        <aside class="review-panel" aria-label="Draft review">
+          <div class="review-heading">
+            <div>
+              <p class="eyebrow">UI events</p>
+              <h2>Draft review</h2>
+            </div>
+            <span class="event-count" id="eventCount">0</span>
+          </div>
+
+          <div class="empty-review" id="emptyReview">
+            <div class="empty-icon" aria-hidden="true"><span></span><span></span><span></span></div>
+            <h3>No draft yet</h3>
+            <p>When the agent emits an <code>upsert_draft</code> event, the reviewable object will appear here.</p>
+          </div>
+
+          <div class="draft-review" id="draftReview" hidden>
+            <div class="draft-status-row">
+              <span class="draft-status"><i></i> Ready for review</span>
+              <span class="version" id="draftVersion">v1</span>
+            </div>
+            <div class="draft-title-block">
+              <span class="draft-type">Service Request</span>
+              <h3 id="draftTitle"></h3>
+              <p id="draftId"></p>
+            </div>
+            <section class="draft-residents" id="draftResidentsSection" aria-labelledby="draftResidentsHeading" hidden>
+              <h4 id="draftResidentsHeading">Residents</h4>
+              <ul id="draftResidents"></ul>
+            </section>
+            <dl class="draft-fields">
+              <div class="wide"><dt>Request details</dt><dd id="draftDetails"></dd></div>
+              <div><dt>Type</dt><dd id="draftType"></dd></div>
+              <div><dt>Issue area</dt><dd id="draftArea"></dd></div>
+              <div><dt>Building</dt><dd id="draftBuilding"></dd></div>
+              <div><dt>Location</dt><dd id="draftLocation"></dd></div>
+            </dl>
+            <section class="draft-json-section" aria-labelledby="draftJsonHeading">
+              <h4 id="draftJsonHeading">Full draft JSON</h4>
+              <pre id="draftJson"></pre>
+            </section>
+            <div class="draft-actions">
+              <button id="copyDraftButton" class="secondary-button">Copy JSON</button>
+              <button class="primary-button" disabled title="Saving is intentionally outside the agent POC">Save in BuildingOS</button>
+            </div>
+          </div>
+
+          <details class="debug-panel">
+            <summary><span>Run inspector</span><small id="scopeDecision">No run yet</small></summary>
+            <pre id="debugOutput">Send a message to inspect agent state and UI events.</pre>
+          </details>
+        </aside>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="/app.js?v=5" defer></script>
+  </body>
+</html>

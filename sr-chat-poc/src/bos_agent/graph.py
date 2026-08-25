@@ -3,23 +3,18 @@
 from __future__ import annotations
 
 import json
-from typing import Any, Literal
+from typing import Any
 
-from langchain.messages import AIMessage, SystemMessage
+from langchain.messages import SystemMessage
 from langchain_openrouter import ChatOpenRouter
 from langgraph.checkpoint.memory import InMemorySaver
-from langgraph.graph import END, START, StateGraph
+from langgraph.graph import START, StateGraph
 from langgraph.prebuilt import ToolNode, tools_condition
 from langgraph.runtime import Runtime
 
 from bos_agent.domains import DEFAULT_DOMAIN_REGISTRY, DomainRegistry
 from bos_agent.prompt import build_system_prompt
 from bos_agent.schemas import AgentRuntimeContext, AgentState
-from bos_agent.scope import (
-    OUT_OF_SCOPE_RESPONSE,
-    build_scope_classifier,
-    classify_scope,
-)
 from bos_agent.settings import Settings
 from bos_agent.tools import CORE_TOOLS
 
@@ -52,13 +47,18 @@ def build_openrouter_model(settings: Settings) -> ChatOpenRouter:
     model_kwargs: dict[str, Any] = {}
     if settings.main_fallback_models:
         model_kwargs["models"] = list(settings.main_fallback_models)
+    reasoning_kwargs: dict[str, Any] = {}
+    if settings.main_reasoning_effort != "none":
+        reasoning_kwargs["reasoning"] = {
+            "effort": settings.main_reasoning_effort
+        }
 
     return ChatOpenRouter(
         model=settings.main_model,
         api_key=settings.openrouter_api_key,
-        temperature=1.0,
+        temperature=settings.main_temperature,
         max_tokens=settings.main_max_output_tokens,
-        reasoning={"effort": settings.main_reasoning_effort},
+        **reasoning_kwargs,
         openrouter_provider=settings.provider_routing(),
         model_kwargs=model_kwargs,
         plugins=[
@@ -77,7 +77,6 @@ def build_agent_graph(
     *,
     checkpointer: Any | None = None,
     model: Any | None = None,
-    scope_classifier: Any | None = None,
     domain_registry: DomainRegistry | None = None,
 ) -> Any:
     """Compile the BuildingOS agent graph.
@@ -88,30 +87,10 @@ def build_agent_graph(
     registry = domain_registry or DEFAULT_DOMAIN_REGISTRY
     agent_tools = [*CORE_TOOLS, *registry.tools]
     chat_model = model or build_openrouter_model(settings)
-    classifier = scope_classifier or build_scope_classifier(settings)
     model_with_tools = chat_model.bind_tools(agent_tools)
 
     def prepare_turn(_: AgentState) -> dict[str, Any]:
-        return {"ui_events": [], "scope_decision": None}
-
-    def scope_guard(state: AgentState) -> dict[str, Any]:
-        decision = classify_scope(
-            classifier,
-            state,
-            domain_catalog=registry.catalog,
-        )
-        return {"scope_decision": decision}
-
-    def route_scope(state: AgentState) -> Literal["allowed", "rejected"]:
-        if state.get("scope_decision") in {
-            "in_scope",
-            "active_task_continuation",
-        }:
-            return "allowed"
-        return "rejected"
-
-    def reject_scope(_: AgentState) -> dict[str, Any]:
-        return {"messages": [AIMessage(content=OUT_OF_SCOPE_RESPONSE)]}
+        return {"ui_events": []}
 
     def call_agent(
         state: AgentState,
@@ -132,8 +111,6 @@ def build_agent_graph(
 
     builder = StateGraph(AgentState, context_schema=AgentRuntimeContext)
     builder.add_node("prepare_turn", prepare_turn)
-    builder.add_node("scope_guard", scope_guard)
-    builder.add_node("out_of_scope", reject_scope)
     builder.add_node("agent", call_agent)
     builder.add_node(
         "tools",
@@ -143,13 +120,7 @@ def build_agent_graph(
         ),
     )
     builder.add_edge(START, "prepare_turn")
-    builder.add_edge("prepare_turn", "scope_guard")
-    builder.add_conditional_edges(
-        "scope_guard",
-        route_scope,
-        {"allowed": "agent", "rejected": "out_of_scope"},
-    )
-    builder.add_edge("out_of_scope", END)
+    builder.add_edge("prepare_turn", "agent")
     builder.add_conditional_edges("agent", tools_condition)
     builder.add_edge("tools", "agent")
     return builder.compile(checkpointer=checkpointer or InMemorySaver())

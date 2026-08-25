@@ -11,10 +11,9 @@ from typing import Any
 
 from langchain.messages import AIMessage, HumanMessage
 
-from bos_agent.backend import PlaceholderBackend
+from bos_agent.domains import create_placeholder_backend
 from bos_agent.graph import build_agent_graph
 from bos_agent.runtime import create_demo_context
-from bos_agent.scope import ScopeClassificationError
 from bos_agent.settings import Settings
 
 
@@ -87,7 +86,7 @@ def main() -> None:
     except RuntimeError as error:
         raise SystemExit(str(error)) from error
 
-    backend = PlaceholderBackend()
+    backend = create_placeholder_backend()
     conversation_id = f"conversation_{uuid.uuid4().hex[:12]}"
     context = create_demo_context(
         backend,
@@ -103,9 +102,6 @@ def main() -> None:
     print(f"Model: {settings.main_model}")
     if settings.main_fallback_models:
         print(f"Fallbacks: {', '.join(settings.main_fallback_models)}")
-    print(f"Scope model: {settings.scope_model}")
-    if settings.scope_fallback_models:
-        print(f"Scope fallbacks: {', '.join(settings.scope_fallback_models)}")
     print("Use '/attach PATH' to queue an image or PDF for your next request.")
     print("Use '/clear' to discard queued attachments, or 'exit' to quit.")
 
@@ -136,15 +132,12 @@ def main() -> None:
             continue
 
         try:
-            print("\nClassifying request…", flush=True)
+            print("\nPreparing response…", flush=True)
             result = graph.invoke(
                 {"messages": [_user_message(query, attachments)]},
                 config=config,
                 context=context,
             )
-        except ScopeClassificationError as error:
-            print(f"\nAgent unavailable: {error}")
-            continue
         except Exception as error:
             print(f"\nAgent error: {error}")
             continue

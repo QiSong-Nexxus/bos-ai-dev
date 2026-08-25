@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-from bos_agent.backend import PlaceholderBackend
+from bos_agent.backend import Backend
 from bos_agent.schemas import AgentRuntimeContext
 
 
 # PLACEHOLDER: replace this factory with authenticated BuildingOS context loading.
 def create_demo_context(
-    backend: PlaceholderBackend,
+    backend: Backend,
     *,
     conversation_id: str,
 ) -> AgentRuntimeContext:

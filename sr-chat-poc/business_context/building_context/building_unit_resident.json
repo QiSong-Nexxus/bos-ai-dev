@@ -4,6 +4,13 @@
       "building_id": "BLDG-001",
       "name": "Maple Heights",
       "address": "100 Example Street, Toronto, ON",
+      "groups": [
+        {
+          "group_id": "GRP-001",
+          "name": "Ground Floor",
+          "unit_numbers": ["101", "102"]
+        }
+      ],
       "units": [
         {
           "unit_number": "101",
@@ -45,6 +52,7 @@
       "building_id": "BLDG-002",
       "name": "Lakeview Residences",
       "address": "250 Sample Avenue, Toronto, ON",
+      "groups": [],
       "units": [
         {
           "unit_number": "304",
@@ -72,6 +80,7 @@
       "building_id": "BLDG-003",
       "name": "Kingston Towers",
       "address": "500 Demo Road, Toronto, ON",
+      "groups": [],
       "units": [
         {
           "unit_number": "401",

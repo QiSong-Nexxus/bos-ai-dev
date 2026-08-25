@@ -12,7 +12,6 @@ from typing_extensions import TypedDict
 
 
 RequestType = Literal["business_assistant", "command_request"]
-ScopeRoute = Literal["in_scope", "active_task_continuation", "out_of_scope"]
 TaskStatus = Literal[
     "collecting",
     "awaiting_user_input",
@@ -32,10 +31,6 @@ class TaskIntent(StrictModel):
     operation: str
 
 
-class ScopeDecision(StrictModel):
-    decision: ScopeRoute
-
-
 class TaskTarget(StrictModel):
     object_type: str
     object_id: str
@@ -48,7 +43,7 @@ class TaskArtifact(StrictModel):
     domain: str | None = None
     draft_id: str | None = None
     draft_version: int | None = None
-    draft: dict[str, Any] | None = None
+    patch: dict[str, Any] | None = None
     validation_receipt: str | None = None
 
 
@@ -70,7 +65,6 @@ class AgentState(TypedDict, total=False):
     messages: Annotated[list[AnyMessage], add_messages]
     active_task: dict[str, Any] | None
     active_task_revision: int
-    scope_decision: ScopeRoute | None
     ui_events: list[dict[str, Any]]
 
 
@@ -93,6 +87,16 @@ class AgentRuntimeContext:
         return capability in self.capabilities
 
     def prompt_view(self) -> dict[str, Any]:
+        visible_objects = [
+            {
+                "object_id": value.get("object_id") or value.get("_id"),
+                "object_type": value.get("object_type"),
+                "lifecycle": value.get("lifecycle"),
+                "version": value.get("version"),
+            }
+            for value in self.visible_objects
+            if isinstance(value, dict)
+        ]
         return {
             "actor": {
                 "display_name": self.actor_name,
@@ -100,6 +104,6 @@ class AgentRuntimeContext:
             },
             "workspace_id": self.workspace_id,
             "capabilities": sorted(self.capabilities),
-            "visible_objects": list(self.visible_objects),
+            "visible_objects": visible_objects,
             "selected_object_id": self.selected_object_id,
         }

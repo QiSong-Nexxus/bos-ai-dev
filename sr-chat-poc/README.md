@@ -1,9 +1,9 @@
 # BuildingOS Draft Agent POC
 
 This project implements an extensible multimodal LangGraph agent through OpenRouter.
-Qwen3.8 27B provides image/PDF understanding and tool use, Qwen3.6 35B A3B is its
-model fallback, and GPT-OSS 20B performs the low-cost scope classification. The agent
-provides property-management assistance and prepares reviewable UI drafts.
+Qwen3.8 27B provides image/PDF understanding, tool use, and request-scope handling,
+with Qwen3.6 35B A3B as its model fallback. The agent provides property-management
+assistance and prepares reviewable UI drafts.
 
 Service Requests are the first registered draft domain. Invoice and communication
 drafts can be added as independent domain modules later.
@@ -22,12 +22,12 @@ BuildingOS object. The user performs those operations through the UI and its nor
 authenticated APIs.
 
 ```text
-User request -> low-cost scope guard
-                    ├── unrelated -> fixed scope response
-                    └── allowed -> agent prepares/edits draft -> visible_objects/UI
-                                                                    |
-                                                                    +-> user reviews,
-                                                                        saves, publishes
+User request -> main agent
+                    ├── unrelated -> fixed scope reminder
+                    └── allowed -> prepares/edits draft -> visible_objects/UI
+                                                               |
+                                                               +-> user reviews,
+                                                                   saves, publishes
 ```
 
 ## Architecture
@@ -37,7 +37,7 @@ The shared agent core does not know Service Request fields:
 ```text
 Shared core
 ├── LangGraph agent/tool loop
-├── low-token scope guard
+├── main-agent scope policy
 ├── OpenRouter model/provider configuration
 ├── authenticated runtime context
 ├── active-task continuity
@@ -57,14 +57,17 @@ graph is built. Adding a domain does not require changing the graph loop.
 Key files:
 
 - `src/bos_agent/graph.py` — shared LangGraph and OpenRouter tool loop
-- `src/bos_agent/scope.py` — low-cost property-management scope classifier
 - `src/bos_agent/prompt.py` — domain-neutral workflow and safety rules
 - `src/bos_agent/schemas.py` — generic active-task and runtime state
 - `src/bos_agent/tools.py` — shared task-state tool and tool helpers
 - `src/bos_agent/domains/base.py` — `DomainModule` and `DomainRegistry`
 - `src/bos_agent/domains/registry.py` — currently enabled domains
-- `src/bos_agent/domains/service_request.py` — Service Request prompt and tools
-- `src/bos_agent/backend.py` — placeholder lookup and validation services
+- `src/bos_agent/domains/service_request/service_request.py` — SR prompt and tools
+- `src/bos_agent/domains/service_request/service_request_schema.py` — SR draft schema
+- `src/bos_agent/domains/service_request/service_request_service.py` — SR service
+- `src/bos_agent/domains/service_request/service_request_patch.py` — typed patches
+- `src/bos_agent/domains/service_request/ui_draft_api.py` — placeholder UI GET/POST API
+- `src/bos_agent/backend.py` — domain-agnostic service registry and response envelope
 - `src/bos_agent/runtime.py` — placeholder authenticated user context
 - `src/bos_agent/cli.py` — local terminal interface
 
@@ -73,11 +76,13 @@ Key files:
 | Tool | Boundary |
 | --- | --- |
 | `get_service_request_draft_requirements` | Read draft fields and rules. |
-| `resolve_service_request_location` | Resolve accessible buildings and units. |
+| `get_service_request_location_groups` | Read predefined groups for a building. |
+| `resolve_service_request_location` | Resolve buildings, units, and residents. |
+| `confirm_service_request_building` | Confirm a building inferred from units. |
 | `validate_service_request_draft` | Validate a complete candidate without creating a UI object. |
-| `read_service_request_draft` | Read one exact draft from active-task or visible UI context. |
+| `read_current_service_request_draft` | GET the current agent-generated draft. |
 | `create_service_request_draft` | Emit a new reviewable UI draft; never save it. |
-| `update_service_request_draft` | Emit a validated revision of one exact UI draft. |
+| `patch_current_service_request_draft` | Apply a typed patch and POST the full UI draft. |
 | `transition_active_task` | Update conversation continuity only. |
 
 Tools use an `ok/data/error/meta` envelope. Expected failures include a safe message,
@@ -102,22 +107,15 @@ requests are restricted to Parasail, Venice, and CoreWeave and require providers
 that support every requested parameter. They are tried in that preference order.
 Data collection is denied and zero data retention is required.
 
-The pre-agent scope guard defaults to `openai/gpt-oss-20b`, with
-`openai/gpt-oss-120b` as its model fallback. It tries Parasail, Groq, and DeepInfra,
-uses low reasoning with a 256-token output ceiling, and has a separate 15-second
-timeout. Configure the stack with:
+Configure the model stack with:
 
 ```dotenv
 OPENROUTER_MAIN_MODEL=qwen/qwen3.8-27b
 OPENROUTER_MAIN_FALLBACK_MODELS=qwen/qwen3.6-35b-a3b
+OPENROUTER_MAIN_TEMPERATURE=0
 OPENROUTER_MAIN_REASONING_EFFORT=low
 OPENROUTER_MAIN_MAX_OUTPUT_TOKENS=4096
 OPENROUTER_MAIN_PROVIDERS=parasail,venice,coreweave
-OPENROUTER_SCOPE_MODEL=openai/gpt-oss-20b
-OPENROUTER_SCOPE_FALLBACK_MODELS=openai/gpt-oss-120b
-OPENROUTER_SCOPE_REASONING_EFFORT=low
-OPENROUTER_SCOPE_PROVIDERS=parasail,groq,deepinfra
-OPENROUTER_SCOPE_TIMEOUT_SECONDS=15
 OPENROUTER_PDF_ENGINE=mistral-ocr
 ```
 
@@ -127,12 +125,10 @@ Cloudflare AI provides free PDF-to-Markdown extraction. `native` only works with
 model that accepts PDF files natively, so it is not appropriate for the default
 Qwen model.
 
-The guard receives only the latest query, registered domain keys, and—when
-applicable—the active task's status, domain, operation, and last question. It does
-not receive conversation history, collected fields, visible objects, the main system
-prompt, file contents, or tool schemas. It receives attachment type/name metadata so
-an otherwise terse request with an image or PDF can be routed safely. Out-of-scope
-turns return a fixed response without invoking Qwen3.8 27B.
+The main agent handles scope using the same conversation history, active task,
+selected UI object, attachments, registered-domain instructions, and tools used for
+the request itself. For unrelated requests it calls no tools and returns the fixed
+property-management scope reminder.
 
 ## Run
 
@@ -159,8 +155,8 @@ Create a Service Request draft from these inspection files.
 ```
 
 The local POC accepts PDF, JPEG, PNG, WebP, and GIF files up to 20 MB each. Files are
-base64-encoded for the OpenRouter request and are never sent to the scope classifier.
-Use `/clear` to discard queued attachments.
+base64-encoded for the main agent's OpenRouter request. Use `/clear` to discard
+queued attachments.
 
 An unrelated query such as `Who won the hockey game?` should return only:
 
@@ -213,7 +209,7 @@ and `artifact` fields, so a new domain should not require a new graph-state shap
 Before production use, replace:
 
 1. `SERVICE_REQUEST_REQUIREMENTS` with the authoritative draft schema API.
-2. `PlaceholderBackend` with authoritative lookup and validation clients.
+2. `PlaceholderServiceRequestService` with an authoritative domain adapter.
 3. `create_demo_context` with server-authenticated actor, workspace, capabilities,
    visible objects, selected object, and building access.
 4. Synthetic unit IDs with stable BuildingOS identity IDs and minimal resident data.

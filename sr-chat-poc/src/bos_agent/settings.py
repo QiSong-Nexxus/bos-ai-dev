@@ -55,6 +55,7 @@ class Settings:
     openrouter_api_key: str
     main_model: str = "qwen/qwen3.8-27b"
     main_fallback_models: tuple[str, ...] = ("qwen/qwen3.6-35b-a3b",)
+    main_temperature: float = 0.0
     main_reasoning_effort: ReasoningEffort = "low"
     main_max_output_tokens: int = 4096
     main_provider_only: tuple[str, ...] = (
@@ -62,12 +63,6 @@ class Settings:
         "venice",
         "coreweave",
     )
-    scope_model: str = "openai/gpt-oss-20b"
-    scope_fallback_models: tuple[str, ...] = ("openai/gpt-oss-120b",)
-    scope_reasoning_effort: ReasoningEffort = "low"
-    scope_provider_only: tuple[str, ...] = ("parasail", "groq", "deepinfra")
-    scope_max_output_tokens: int = 256
-    scope_timeout_seconds: int = 15
     pdf_engine: PdfEngine = "mistral-ocr"
     timeout_seconds: int = 60
     max_retries: int = 2
@@ -88,6 +83,9 @@ class Settings:
             main_fallback_models=_csv_env(
                 "OPENROUTER_MAIN_FALLBACK_MODELS", "qwen/qwen3.6-35b-a3b"
             ),
+            main_temperature=float(
+                os.getenv("OPENROUTER_MAIN_TEMPERATURE", "0")
+            ),
             main_reasoning_effort=_reasoning_effort(
                 "OPENROUTER_MAIN_REASONING_EFFORT", "low"
             ),
@@ -96,25 +94,6 @@ class Settings:
             ),
             main_provider_only=_csv_env(
                 "OPENROUTER_MAIN_PROVIDERS", "parasail,venice,coreweave"
-            ),
-            scope_model=os.getenv(
-                "OPENROUTER_SCOPE_MODEL", "openai/gpt-oss-20b"
-            ).strip(),
-            scope_fallback_models=_csv_env(
-                "OPENROUTER_SCOPE_FALLBACK_MODELS",
-                "openai/gpt-oss-120b",
-            ),
-            scope_reasoning_effort=_reasoning_effort(
-                "OPENROUTER_SCOPE_REASONING_EFFORT", "low"
-            ),
-            scope_provider_only=_csv_env(
-                "OPENROUTER_SCOPE_PROVIDERS", "parasail,groq,deepinfra"
-            ),
-            scope_max_output_tokens=int(
-                os.getenv("OPENROUTER_SCOPE_MAX_OUTPUT_TOKENS", "256")
-            ),
-            scope_timeout_seconds=int(
-                os.getenv("OPENROUTER_SCOPE_TIMEOUT_SECONDS", "15")
             ),
             pdf_engine=cast(PdfEngine, pdf_engine),
             timeout_seconds=int(os.getenv("OPENROUTER_TIMEOUT_SECONDS", "60")),
@@ -125,10 +104,10 @@ class Settings:
         if not self.openrouter_api_key:
             raise RuntimeError("Set OPENROUTER_API_KEY before starting the agent.")
 
-    def provider_routing(self, *, scope: bool = False) -> dict[str, object]:
-        """Return the shared privacy policy with the role-specific allowlist."""
+    def provider_routing(self) -> dict[str, object]:
+        """Return the main model's provider and privacy policy."""
 
-        providers = self.scope_provider_only if scope else self.main_provider_only
+        providers = self.main_provider_only
         return {
             "only": list(providers),
             "order": list(providers),

@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import copy
 import json
 import unittest
 from dataclasses import replace
@@ -8,19 +7,27 @@ from dataclasses import replace
 from langchain.messages import HumanMessage
 from langchain.tools import ToolRuntime
 
-from bos_agent.backend import PlaceholderBackend, SERVICE_REQUEST_REQUIREMENTS
-from bos_agent.domains import DEFAULT_DOMAIN_REGISTRY
+from bos_agent.domains import DEFAULT_DOMAIN_REGISTRY, create_placeholder_backend
 from bos_agent.domains.service_request import (
+    ResidentReference,
+    ResidentSelectionPatch,
+    SERVICE_REQUEST_REQUIREMENTS,
+    ServiceRequestDraftPatch,
+    ServiceRequestFieldUpdates,
+    confirm_service_request_building,
     create_service_request_draft,
-    update_service_request_draft,
+    get_service_request_location_groups,
+    patch_current_service_request_draft,
+    read_current_service_request_draft,
+    resolve_service_request_location,
 )
 from bos_agent.runtime import create_demo_context
 
 
 class DraftToolBoundaryTests(unittest.TestCase):
     def setUp(self) -> None:
-        self.backend = PlaceholderBackend()
-        self.service = self.backend.service_requests
+        self.backend = create_placeholder_backend()
+        self.service = self.backend.service("service_request")
         self.context = create_demo_context(
             self.backend,
             conversation_id="tool_test",
@@ -38,8 +45,8 @@ class DraftToolBoundaryTests(unittest.TestCase):
             self.context,
             collected_fields={
                 "title": title,
-                "requestDetails": "Water is leaking below the kitchen sink.",
-                "type": "plumbing",
+                "description": "Water is leaking below the kitchen sink.",
+                "category": "plumbing",
                 "issueArea": "kitchen",
             },
             location_receipt=self.location_receipt,
@@ -58,6 +65,20 @@ class DraftToolBoundaryTests(unittest.TestCase):
             tools=[],
         )
 
+    def _selected_context(self, draft: dict) -> object:
+        return replace(
+            self.context,
+            selected_object_id=draft["object_id"],
+            visible_objects=(
+                {
+                    "object_id": draft["object_id"],
+                    "object_type": "service_request",
+                    "lifecycle": "ui_draft",
+                    "version": draft["version"],
+                },
+            ),
+        )
+
     def test_create_returns_ui_draft_and_never_persists_service_request(self) -> None:
         command = create_service_request_draft.func(
             validation_receipt=self._validation(title="Leaking kitchen sink"),
@@ -70,36 +91,151 @@ class DraftToolBoundaryTests(unittest.TestCase):
         self.assertEqual(event["type"], "upsert_draft")
         self.assertEqual(event["draft"]["lifecycle"], "ui_draft")
         self.assertEqual(command.update["active_task"]["status"], "ready_for_review")
+        self.assertNotIn("draft", command.update["active_task"]["artifact"])
         self.assertFalse(hasattr(self.backend, "create_service_request"))
         self.assertFalse(hasattr(self.service, "create_service_request"))
 
-    def test_update_revises_exact_visible_draft_with_version_check(self) -> None:
+    def test_location_references_must_come_from_user_messages(self) -> None:
+        missing_building = resolve_service_request_location.func(
+            location_kind="unit",
+            building_reference="Maple Heights",
+            unit_numbers=["101"],
+            runtime=self._runtime("Create a request for unit 101"),
+        )
+        missing_unit = resolve_service_request_location.func(
+            location_kind="unit",
+            building_reference="Maple Heights",
+            unit_numbers=["101"],
+            runtime=self._runtime("Create a request at Maple Heights"),
+        )
+        resolved = resolve_service_request_location.func(
+            location_kind="unit",
+            building_reference="Maple Heights",
+            unit_numbers=["101"],
+            runtime=self._runtime(
+                "Create a request at Maple Heights for unit 101"
+            ),
+        )
+
+        self.assertEqual(
+            missing_building["error"]["code"],
+            "BUILDING_NOT_USER_PROVIDED",
+        )
+        self.assertEqual(
+            missing_unit["error"]["code"],
+            "UNIT_NOT_USER_PROVIDED",
+        )
+        self.assertTrue(resolved["ok"])
+
+    def test_user_building_name_allows_internal_canonical_id(self) -> None:
+        resolved = resolve_service_request_location.func(
+            location_kind="unit",
+            building_reference="BLDG-002",
+            unit_numbers=["304"],
+            runtime=self._runtime(
+                "Unit 304 is at Lakeview Residences"
+            ),
+        )
+        resolved_from_fragment = resolve_service_request_location.func(
+            location_kind="unit",
+            building_reference="BLDG-002",
+            unit_numbers=["304"],
+            runtime=self._runtime("The building is Lakeview; use unit 304"),
+        )
+
+        self.assertTrue(resolved["ok"])
+        self.assertTrue(resolved_from_fragment["ok"])
+        self.assertEqual(resolved["data"]["building"]["id"], "BLDG-002")
+
+    def test_group_membership_comes_from_service_lookup(self) -> None:
+        runtime = self._runtime(
+            "Create a request for the Ground Floor group at Maple Heights"
+        )
+        listed = get_service_request_location_groups.func(
+            building_reference="Maple Heights",
+            runtime=runtime,
+        )
+        resolved = resolve_service_request_location.func(
+            location_kind="groups",
+            building_reference="Maple Heights",
+            group_references=["Ground Floor"],
+            runtime=runtime,
+        )
+
+        self.assertEqual(listed["data"]["groups"][0]["unit_count"], 2)
+        self.assertTrue(resolved["ok"])
+        self.assertCountEqual(
+            [unit["number"] for unit in resolved["data"]["units"]],
+            ["101", "102"],
+        )
+
+    def test_agent_cannot_use_inferred_building_before_user_confirmation(self) -> None:
+        inferred = resolve_service_request_location.func(
+            location_kind="unit",
+            building_reference="",
+            unit_numbers=["101"],
+            runtime=self._runtime("Create a request for unit 101"),
+        )
+        receipt = inferred["data"]["building_confirmation_receipt"]
+        unconfirmed = confirm_service_request_building.func(
+            building_confirmation_receipt=receipt,
+            runtime=self._runtime("Continue"),
+        )
+        confirmed = confirm_service_request_building.func(
+            building_confirmation_receipt=receipt,
+            runtime=self._runtime("Yes"),
+        )
+
+        self.assertTrue(inferred["data"]["requires_user_confirmation"])
+        self.assertNotIn("location_receipt", inferred["data"])
+        self.assertEqual(
+            unconfirmed["error"]["code"],
+            "BUILDING_CONFIRMATION_REQUIRED",
+        )
+        self.assertTrue(confirmed["ok"])
+        self.assertIn("location_receipt", confirmed["data"])
+
+    def test_patch_updates_only_requested_fields_and_checks_version(self) -> None:
         created = create_service_request_draft.func(
             validation_receipt=self._validation(title="Leaking kitchen sink"),
             runtime=self._runtime("Create the draft"),
         )
         active_task = created.update["active_task"]
-        draft = active_task["artifact"]["draft"]
+        draft = self.service.ui_drafts.get_draft(
+            self.context.workspace_id,
+            active_task["artifact"]["draft_id"],
+        )
         runtime = self._runtime(
             "Change the title to Urgent kitchen leak",
             active_task=active_task,
             active_task_revision=created.update["active_task_revision"],
         )
-        updated = update_service_request_draft.func(
-            draft_id=draft["object_id"],
-            expected_version=1,
-            validation_receipt=self._validation(title="Urgent kitchen leak"),
+        updated = patch_current_service_request_draft.func(
+            patch=ServiceRequestDraftPatch(
+                expected_version=1,
+                set_fields=ServiceRequestFieldUpdates(
+                    title="Urgent kitchen leak"
+                ),
+            ),
             runtime=runtime,
         )
         updated_draft = updated.update["ui_events"][0]["draft"]
+        payload = json.loads(updated.update["messages"][0].content)
 
         self.assertEqual(updated_draft["version"], 2)
         self.assertEqual(updated_draft["fields"]["title"], "Urgent kitchen leak")
+        self.assertEqual(
+            updated_draft["fields"]["description"],
+            draft["fields"]["description"],
+        )
+        self.assertNotIn("draft", payload["data"])
+        self.assertEqual(payload["data"]["applied_changes"], ["title"])
 
-        conflict = update_service_request_draft.func(
-            draft_id=draft["object_id"],
-            expected_version=99,
-            validation_receipt=self._validation(title="Another title"),
+        conflict = patch_current_service_request_draft.func(
+            patch=ServiceRequestDraftPatch(
+                expected_version=1,
+                set_fields=ServiceRequestFieldUpdates(title="Another title"),
+            ),
             runtime=runtime,
         )
         conflict_payload = json.loads(conflict.update["messages"][0].content)
@@ -108,39 +244,132 @@ class DraftToolBoundaryTests(unittest.TestCase):
             "DRAFT_VERSION_CONFLICT",
         )
 
-    def test_visible_ui_draft_overrides_stale_checkpoint_copy(self) -> None:
+    def test_follow_up_patches_use_latest_agent_generated_draft(self) -> None:
         created = create_service_request_draft.func(
             validation_receipt=self._validation(title="Original title"),
             runtime=self._runtime("Create the draft"),
         )
         active_task = created.update["active_task"]
-        visible_draft = copy.deepcopy(active_task["artifact"]["draft"])
-        visible_draft["version"] = 4
-        visible_draft["fields"]["title"] = "Title edited in UI"
-        current_context = replace(
-            self.context,
-            visible_objects=(visible_draft,),
-        )
-
-        updated = update_service_request_draft.func(
-            draft_id=visible_draft["object_id"],
-            expected_version=4,
-            validation_receipt=self._validation(title="Agent revision"),
+        draft_id = active_task["artifact"]["draft_id"]
+        first_patch = patch_current_service_request_draft.func(
+            patch=ServiceRequestDraftPatch(
+                expected_version=1,
+                set_fields=ServiceRequestFieldUpdates(
+                    title="Title edited by the agent"
+                ),
+            ),
             runtime=self._runtime(
-                "Change the title to Agent revision",
-                context=current_context,
+                "Change the title",
                 active_task=active_task,
                 active_task_revision=created.update["active_task_revision"],
             ),
         )
+        updated = patch_current_service_request_draft.func(
+            patch=ServiceRequestDraftPatch(
+                expected_version=2,
+                set_fields=ServiceRequestFieldUpdates(
+                    description="Updated by the agent"
+                ),
+            ),
+            runtime=self._runtime(
+                "Change the description",
+                active_task=first_patch.update["active_task"],
+                active_task_revision=first_patch.update["active_task_revision"],
+            ),
+        )
+        updated_draft = updated.update["ui_events"][0]["draft"]
 
-        self.assertEqual(updated.update["ui_events"][0]["draft"]["version"], 5)
+        self.assertEqual(updated_draft["version"], 3)
+        self.assertEqual(
+            updated_draft["fields"]["title"],
+            "Title edited by the agent",
+        )
+        self.assertEqual(
+            updated_draft["fields"]["description"],
+            "Updated by the agent",
+        )
+
+    def test_read_and_patch_agent_generated_draft_resident_subset(self) -> None:
+        location = self.service.resolve_service_location(
+            self.context,
+            building_reference="Maple Heights",
+            unit_numbers=["205"],
+            location_kind="unit",
+        )
+        validation = self.service.validate_service_request_draft(
+            self.context,
+            collected_fields={
+                "title": "Blocked drain",
+                "category": "plumbing",
+                "issueArea": "bathroom",
+            },
+            location_receipt=location["data"]["location_receipt"],
+            requirements_version=SERVICE_REQUEST_REQUIREMENTS["version"],
+        )
+        created = create_service_request_draft.func(
+            validation_receipt=validation["data"]["validation_receipt"],
+            runtime=self._runtime("Create a draft for unit 205"),
+        )
+        draft = self.service.ui_drafts.get_draft(
+            self.context.workspace_id,
+            created.update["active_task"]["artifact"]["draft_id"]
+        )
+        runtime = self._runtime(
+            "Only include Jessica Brown",
+            active_task=created.update["active_task"],
+            active_task_revision=created.update["active_task_revision"],
+        )
+
+        read = read_current_service_request_draft.func(runtime=runtime)
+        patched = patch_current_service_request_draft.func(
+            patch=ServiceRequestDraftPatch(
+                expected_version=1,
+                resident_selection=ResidentSelectionPatch(
+                    mode="include_only",
+                    references=[ResidentReference(reference="Jessica Brown")],
+                ),
+            ),
+            runtime=runtime,
+        )
+        residents = patched.update["ui_events"][0]["draft"]["fields"][
+            "location"
+        ]["units"][0]["residents"]
+
+        self.assertEqual(read["data"]["draft"]["version"], 1)
+        self.assertEqual(
+            [resident["name"] for resident in residents],
+            ["Jessica Brown"],
+        )
+
+    def test_rejects_ui_seeded_draft_without_active_ai_task(self) -> None:
+        created = create_service_request_draft.func(
+            validation_receipt=self._validation(title="UI-owned draft"),
+            runtime=self._runtime("Create the initial draft"),
+        )
+        created_id = created.update["active_task"]["artifact"]["draft_id"]
+        seeded = self.service.ui_drafts.get_draft(
+            self.context.workspace_id,
+            created_id,
+        )
+        seeded["object_id"] = "draft_sr_from_ui"
+        seeded["version"] = 7
+        self.service.ui_drafts.seed_draft(self.context.workspace_id, seeded)
+        context = self._selected_context(seeded)
+
+        result = read_current_service_request_draft.func(
+            runtime=self._runtime("Change this draft", context=context)
+        )
+
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["error"]["code"], "NO_ACTIVE_AI_DRAFT")
 
     def test_registered_tools_contain_no_save_or_publish_mutation(self) -> None:
         names = {tool.name for tool in DEFAULT_DOMAIN_REGISTRY.tools}
 
         self.assertNotIn("create_service_request", names)
         self.assertNotIn("update_service_request", names)
+        self.assertNotIn("update_service_request_draft", names)
+        self.assertIn("patch_current_service_request_draft", names)
         self.assertFalse(any("publish" in name or "save" in name for name in names))
 
 

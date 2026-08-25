@@ -25,7 +25,7 @@ SRC_ROOT = PROJECT_ROOT / "src"
 if str(SRC_ROOT) not in sys.path:
     sys.path.insert(0, str(SRC_ROOT))
 
-from bos_agent.backend import PlaceholderBackend  # noqa: E402
+from bos_agent.domains import create_placeholder_backend  # noqa: E402
 from bos_agent.graph import build_agent_graph  # noqa: E402
 from bos_agent.runtime import create_demo_context  # noqa: E402
 from bos_agent.settings import Settings  # noqa: E402
@@ -62,15 +62,11 @@ def _message_detail(update: dict[str, Any]) -> str:
 
 
 def _step_detail(node: str, update: dict[str, Any]) -> str:
-    if node == "scope_guard":
-        return f"decision: {update.get('scope_decision', 'unknown')}"
     if node == "agent":
         return _message_detail(update)
     if node == "tools":
         messages = update.get("messages") or []
         return f"{len(messages)} tool result(s)"
-    if node == "out_of_scope":
-        return "request rejected before main model"
     return ""
 
 
@@ -96,7 +92,7 @@ def run_connection_test(query: str, *, json_output: bool = False) -> int:
     )
 
     started = time.perf_counter()
-    backend = PlaceholderBackend()
+    backend = create_placeholder_backend()
     conversation_id = f"connection_test_{uuid.uuid4().hex[:12]}"
     context = create_demo_context(backend, conversation_id=conversation_id)
     graph = build_agent_graph(settings)
@@ -110,12 +106,6 @@ def run_connection_test(query: str, *, json_output: bool = False) -> int:
     progress_stream = sys.stderr if json_output else sys.stdout
 
     print(f"Main model:  {settings.main_model}", file=progress_stream)
-    print(f"Scope model: {settings.scope_model}", file=progress_stream)
-    if settings.scope_fallback_models:
-        print(
-            f"Scope fallback: {', '.join(settings.scope_fallback_models)}",
-            file=progress_stream,
-        )
     print(f"Query:       {query}", file=progress_stream)
     print(
         "Running live OpenRouter timing test…",
