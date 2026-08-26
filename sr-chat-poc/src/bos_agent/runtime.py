@@ -23,6 +23,8 @@ def create_demo_context(
             {
                 "service_request.create_draft",
                 "service_request.edit_draft",
+                "invoice.create_draft",
+                "invoice.edit_draft",
             }
         ),
         backend=backend,

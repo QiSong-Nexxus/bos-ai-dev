@@ -34,7 +34,7 @@
           <div class="chat-heading">
             <div>
               <p class="eyebrow">Test console</p>
-              <h2>Service Request assistant</h2>
+              <h2>Draft assistant</h2>
             </div>
             <div class="model-pill" id="modelName">Loading model…</div>
           </div>
@@ -44,7 +44,7 @@
               <div class="avatar">B</div>
               <div class="message-body">
                 <div class="message-meta"><strong>BuildingOS Agent</strong><span>Ready</span></div>
-                <p>I can help you prepare and revise property-management drafts. Try describing a maintenance issue and its location.</p>
+                <p>I can prepare Service Request drafts or extract an Invoice draft from an uploaded PDF, then revise either one with you.</p>
               </div>
             </article>
           </div>
@@ -83,25 +83,58 @@
 
           <div class="draft-review" id="draftReview" hidden>
             <div class="draft-status-row">
-              <span class="draft-status"><i></i> Ready for review</span>
+              <span class="draft-status" id="draftStatus"><i></i> Ready for review</span>
               <span class="version" id="draftVersion">v1</span>
             </div>
             <div class="draft-title-block">
-              <span class="draft-type">Service Request</span>
+              <span class="draft-type" id="draftTypeLabel">Service Request</span>
               <h3 id="draftTitle"></h3>
               <p id="draftId"></p>
             </div>
-            <section class="draft-residents" id="draftResidentsSection" aria-labelledby="draftResidentsHeading" hidden>
-              <h4 id="draftResidentsHeading">Residents</h4>
-              <ul id="draftResidents"></ul>
-            </section>
-            <dl class="draft-fields">
-              <div class="wide"><dt>Request details</dt><dd id="draftDetails"></dd></div>
-              <div><dt>Type</dt><dd id="draftType"></dd></div>
-              <div><dt>Issue area</dt><dd id="draftArea"></dd></div>
-              <div><dt>Building</dt><dd id="draftBuilding"></dd></div>
-              <div><dt>Location</dt><dd id="draftLocation"></dd></div>
-            </dl>
+            <div id="serviceRequestDraft">
+              <section class="draft-residents" id="draftResidentsSection" aria-labelledby="draftResidentsHeading" hidden>
+                <h4 id="draftResidentsHeading">Residents</h4>
+                <ul id="draftResidents"></ul>
+              </section>
+              <dl class="draft-fields">
+                <div class="wide"><dt>Request details</dt><dd id="draftDetails"></dd></div>
+                <div><dt>Type</dt><dd id="draftType"></dd></div>
+                <div><dt>Issue area</dt><dd id="draftArea"></dd></div>
+                <div><dt>Building</dt><dd id="draftBuilding"></dd></div>
+                <div><dt>Location</dt><dd id="draftLocation"></dd></div>
+              </dl>
+            </div>
+            <div id="invoiceDraft" hidden>
+              <ul class="invoice-issues" id="invoiceIssues" hidden></ul>
+              <dl class="draft-fields invoice-summary">
+                <div><dt>Invoice number</dt><dd id="invoiceNumber"></dd></div>
+                <div><dt>Vendor</dt><dd id="invoiceVendor"></dd></div>
+                <div class="wide"><dt>Vendor contact</dt><dd id="invoiceVendorContact"></dd></div>
+                <div><dt>Payment due</dt><dd id="invoiceDueDate"></dd></div>
+                <div><dt>Expense period</dt><dd id="invoiceExpensePeriod"></dd></div>
+                <div class="wide"><dt>Source PDF</dt><dd id="invoiceSource"></dd></div>
+              </dl>
+              <section class="invoice-lines" aria-labelledby="invoiceLinesHeading">
+                <h4 id="invoiceLinesHeading">Line items</h4>
+                <div class="invoice-table-wrap">
+                  <table>
+                    <thead><tr><th>Description</th><th>Qty</th><th>Price</th><th>Adjustment</th><th>Total</th></tr></thead>
+                    <tbody id="invoiceEntries"></tbody>
+                  </table>
+                </div>
+              </section>
+              <dl class="invoice-totals">
+                <div><dt>Subtotal</dt><dd id="invoiceSubtotal"></dd></div>
+                <div><dt>Discount</dt><dd id="invoiceDiscount"></dd></div>
+                <div><dt>Reported HST</dt><dd id="invoiceTax"></dd></div>
+                <div class="grand-total"><dt>Reported total</dt><dd id="invoiceTotal"></dd></div>
+              </dl>
+              <dl class="draft-fields invoice-notes">
+                <div><dt>GL account</dt><dd id="invoiceGlAccount"></dd></div>
+                <div><dt>Parser</dt><dd id="invoiceParser"></dd></div>
+                <div class="wide"><dt>Memos</dt><dd id="invoiceMemos"></dd></div>
+              </dl>
+            </div>
             <section class="draft-json-section" aria-labelledby="draftJsonHeading">
               <h4 id="draftJsonHeading">Full draft JSON</h4>
               <pre id="draftJson"></pre>
@@ -120,6 +153,6 @@
       </main>
     </div>
     <div class="toast" id="toast" role="status"></div>
-    <script src="/app.js?v=5" defer></script>
+    <script src="/app.js?v=6" defer></script>
   </body>
 </html>

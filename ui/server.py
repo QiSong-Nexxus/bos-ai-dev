@@ -34,6 +34,7 @@ from bos_agent.domains import create_placeholder_backend  # noqa: E402
 from bos_agent.graph import build_agent_graph  # noqa: E402
 from bos_agent.runtime import create_demo_context  # noqa: E402
 from bos_agent.settings import Settings  # noqa: E402
+from bos_agent.ui_draft_api import UIDraftNotFoundError  # noqa: E402
 
 
 MAX_REQUEST_BYTES = 28 * 1024 * 1024
@@ -93,7 +94,9 @@ def latest_ai_message(messages: list[Any]) -> AIMessage | None:
     return None
 
 
-def attachment_block(attachment: dict[str, Any]) -> dict[str, Any]:
+def decode_attachment(
+    attachment: dict[str, Any],
+) -> tuple[str, str, bytes, dict[str, Any]]:
     name = str(attachment.get("name") or "attachment").strip()
     mime_type = str(attachment.get("type") or "").lower()
     encoded = str(attachment.get("data") or "")
@@ -108,8 +111,16 @@ def attachment_block(attachment: dict[str, Any]) -> dict[str, Any]:
 
     data_url = f"data:{mime_type};base64,{encoded}"
     if mime_type == "application/pdf":
-        return {"type": "file", "file": {"filename": name, "file_data": data_url}}
-    return {"type": "image_url", "image_url": {"url": data_url}}
+        block = {"type": "file", "file": {"filename": name, "file_data": data_url}}
+    else:
+        block = {"type": "image_url", "image_url": {"url": data_url}}
+    return name, mime_type, raw, block
+
+
+def attachment_block(attachment: dict[str, Any]) -> dict[str, Any]:
+    """Compatibility helper used by tests and callers that only need model content."""
+
+    return decode_attachment(attachment)[3]
 
 
 def user_message(query: str, attachments: list[dict[str, Any]]) -> HumanMessage:
@@ -122,7 +133,7 @@ class AgentApplication:
     def __init__(self, settings: Settings) -> None:
         settings.require_api_key()
         self.settings = settings
-        self.backend = create_placeholder_backend()
+        self.backend = create_placeholder_backend(settings)
         self.graph = build_agent_graph(settings)
         self._locks: dict[str, threading.Lock] = {}
         self._locks_guard = threading.Lock()
@@ -143,8 +154,18 @@ class AgentApplication:
         if requested_id and not requested_id.startswith("conversation_"):
             raise ValueError("The conversation ID is invalid.")
         conversation_id = requested_id or f"conversation_{uuid.uuid4().hex[:12]}"
-        blocks = [attachment_block(item) for item in raw_attachments]
         context = create_demo_context(self.backend, conversation_id=conversation_id)
+        decoded = [decode_attachment(item) for item in raw_attachments]
+        descriptors = tuple(
+            self.backend.service("invoice").attachments.put(
+                context,
+                file_name=name,
+                mime_type=mime_type,
+                data=data,
+            )
+            for name, mime_type, data, _ in decoded
+        )
+        blocks = [block for _, _, _, block in decoded]
 
         visible_objects = payload.get("visible_objects") or []
         if not isinstance(visible_objects, list):
@@ -168,6 +189,7 @@ class AgentApplication:
                 raise ValueError("The selected draft must be included in visible_objects.")
         context = replace(
             context,
+            attachments=descriptors,
             visible_objects=safe_visible,
             selected_object_id=selected_object_id,
         )
@@ -195,17 +217,18 @@ class AgentApplication:
         }
 
     def get_draft(self, draft_id: str) -> dict[str, Any]:
-        """Return the UI-owned authoritative Service Request draft."""
+        """Return one authoritative UI draft regardless of registered domain."""
 
         draft_id = validate_draft_id(draft_id)
         context = create_demo_context(self.backend, conversation_id="ui_draft_api")
-        result = self.backend.service("service_request").get_ui_draft(
-            context,
-            draft_id=draft_id,
-        )
-        if not result["ok"]:
-            raise APIError(HTTPStatus.NOT_FOUND, result["error"]["message"])
-        return {"draft": result["data"]["draft"]}
+        try:
+            draft = self.backend.ui_drafts.get_draft(context.workspace_id, draft_id)
+        except UIDraftNotFoundError as error:
+            raise APIError(
+                HTTPStatus.NOT_FOUND,
+                "The selected draft could not be accessed.",
+            ) from error
+        return {"draft": draft}
 
     def put_draft(self, draft_id: str, payload: dict[str, Any]) -> dict[str, Any]:
         """Reserved placeholder for a future UI-owned draft integration."""

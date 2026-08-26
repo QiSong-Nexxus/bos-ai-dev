@@ -5,8 +5,9 @@ Qwen3.8 27B provides image/PDF understanding, tool use, and request-scope handli
 with Qwen3.6 35B A3B as its model fallback. The agent provides property-management
 assistance and prepares reviewable UI drafts.
 
-Service Requests are the first registered draft domain. Invoice and communication
-drafts can be added as independent domain modules later.
+Service Request and Invoice are registered draft domains. Invoice creation accepts
+one uploaded PDF, extracts it with a dedicated Qwen/OpenRouter client, and renders a
+reviewable UI draft that supports typed follow-up edits.
 
 ## Product boundary
 
@@ -45,10 +46,14 @@ Shared core
 └── shared task-state tool
 
 Registered domains
-└── service_request
-    ├── workflow prompt section
-    ├── field and location validation
-    └── read/create/update UI-draft tools
+├── service_request
+│   ├── workflow prompt section
+│   ├── field and location validation
+│   └── read/create/update UI-draft tools
+└── invoice
+    ├── trusted PDF extraction through Qwen/OpenRouter
+    ├── Ontario HST review validation
+    └── read/create/typed-patch UI-draft tools
 ```
 
 The domain registry combines each module's tools and prompt instructions when the
@@ -67,6 +72,9 @@ Key files:
 - `src/bos_agent/domains/service_request/service_request_service.py` — SR service
 - `src/bos_agent/domains/service_request/service_request_patch.py` — typed patches
 - `src/bos_agent/domains/service_request/ui_draft_api.py` — placeholder UI GET/POST API
+- `src/bos_agent/domains/invoice/` — Invoice schema, extraction, service, tools, and patches
+- `src/bos_agent/attachments.py` — trusted process-local attachment storage
+- `src/bos_agent/ui_draft_api.py` — shared authoritative UI draft placeholder
 - `src/bos_agent/backend.py` — domain-agnostic service registry and response envelope
 - `src/bos_agent/runtime.py` — placeholder authenticated user context
 - `src/bos_agent/cli.py` — local terminal interface
@@ -88,6 +96,22 @@ Key files:
 Tools use an `ok/data/error/meta` envelope. Expected failures include a safe message,
 machine-readable code, and suggested action. Runtime actor, workspace, capability,
 and building access are hidden from the model.
+
+## Current Invoice tools
+
+| Tool | Boundary |
+| --- | --- |
+| `get_invoice_draft_requirements` | Read the code-derived Invoice draft fields and rules. |
+| `extract_invoice_pdf` | Extract one trusted current-turn PDF and retain the candidate behind a scoped receipt. |
+| `read_current_invoice_draft` | Load the active agent-generated Invoice draft. |
+| `create_invoice_draft` | Emit a reviewable Invoice UI draft; never save or submit it. |
+| `patch_current_invoice_draft` | Apply a typed, version-checked Invoice patch and rerun validation. |
+
+The extraction client uses `qwen/qwen3.8-27b` with the existing Qwen fallback.
+Digital PDFs are read with `pypdf`; scanned PDFs use the configured OpenRouter PDF
+parser before Qwen maps the content to the strict Invoice schema. Extracted HST and
+total values are review-only. The current deterministic validator preserves the
+prototype's Ontario 13% HST and two-cent tolerance behavior.
 
 ## Setup
 
@@ -117,7 +141,15 @@ OPENROUTER_MAIN_REASONING_EFFORT=low
 OPENROUTER_MAIN_MAX_OUTPUT_TOKENS=4096
 OPENROUTER_MAIN_PROVIDERS=parasail,venice,coreweave
 OPENROUTER_PDF_ENGINE=mistral-ocr
+OPENROUTER_INVOICE_TIMEOUT_SECONDS=180
+OPENROUTER_INVOICE_MAX_RETRIES=2
+# Optional overrides; Invoice extraction otherwise inherits the main model stack.
+# OPENROUTER_INVOICE_MODEL=qwen/qwen3.8-27b
+# OPENROUTER_INVOICE_FALLBACK_MODELS=qwen/qwen3.6-35b-a3b
 ```
+
+The CLI prints both the agent and Invoice extraction model stacks at startup so
+configuration overrides are visible during testing.
 
 `OPENROUTER_PDF_ENGINE` accepts `mistral-ocr`, `cloudflare-ai`, or `native`.
 Mistral OCR handles scanned and visual PDFs and is billed separately by OpenRouter;
@@ -141,6 +173,28 @@ Example:
 ```text
 Create a Service Request draft for a leaking kitchen sink in unit 101 at Maple Heights.
 ```
+
+Invoice example:
+
+```text
+/attach ./vendor-invoice.pdf
+Create an Invoice draft from this PDF.
+```
+
+After the draft appears, a follow-up such as `Change the subject to May elevator
+maintenance` applies a typed patch to the same Invoice draft and increments its
+version.
+
+For a one-command CLI smoke test:
+
+```bash
+PYTHONPATH=src python -m bos_agent.cli \
+  --attach ../invoice/data/invoices/Invoice_7907_from_Wildlife_Solutions.pdf \
+  --query "Create an Invoice draft from the attached PDF"
+```
+
+Interactive CLI helpers include `/attachments` to inspect the queued files and
+`/draft` to print the latest authoritative draft after creating or editing it.
 
 The terminal prints an `upsert_draft` UI event. Asking to change the title should
 produce another `upsert_draft` event with the same draft ID and a newer version.
@@ -188,7 +242,7 @@ model usage charges; it is intentionally excluded from the offline unit-test sui
 
 ## Add another draft domain
 
-For an invoice or communication domain:
+For another domain such as communication:
 
 1. Create a module under `src/bos_agent/domains/`.
 2. Define narrowly scoped requirements, validation, read-draft, create-draft, and

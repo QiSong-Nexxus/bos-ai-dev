@@ -25,6 +25,16 @@ class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+class AgentAttachment(StrictModel):
+    """Immutable metadata for one trusted current-turn upload."""
+
+    attachment_id: str
+    file_name: str
+    mime_type: str
+    size_bytes: int
+    sha256: str
+
+
 class TaskIntent(StrictModel):
     request_type: RequestType
     domain: str
@@ -80,6 +90,7 @@ class AgentRuntimeContext:
     permitted_building_ids: frozenset[str]
     capabilities: frozenset[str]
     backend: Any = field(repr=False, compare=False)
+    attachments: tuple[AgentAttachment, ...] = ()
     visible_objects: tuple[dict[str, Any], ...] = ()
     selected_object_id: str | None = None
 
@@ -104,6 +115,10 @@ class AgentRuntimeContext:
             },
             "workspace_id": self.workspace_id,
             "capabilities": sorted(self.capabilities),
+            "attachments": [
+                attachment.model_dump(mode="json")
+                for attachment in self.attachments
+            ],
             "visible_objects": visible_objects,
             "selected_object_id": self.selected_object_id,
         }

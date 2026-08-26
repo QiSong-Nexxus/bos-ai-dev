@@ -49,10 +49,11 @@ def failure(
 class Backend:
     """Immutable registry of domain service adapters."""
 
-    def __init__(self, services: Mapping[str, Any]) -> None:
+    def __init__(self, services: Mapping[str, Any], *, ui_drafts: Any = None) -> None:
         if not services:
             raise ValueError("At least one domain service must be registered.")
         self._services = MappingProxyType(dict(services))
+        self._ui_drafts = ui_drafts
 
     def service(self, domain_key: str) -> Any:
         """Return the adapter registered for ``domain_key``."""
@@ -63,3 +64,11 @@ class Backend:
             raise LookupError(
                 f"No backend service is registered for domain '{domain_key}'."
             ) from error
+
+    @property
+    def ui_drafts(self) -> Any:
+        """Return the shared UI draft repository used by local application routes."""
+
+        if self._ui_drafts is None:
+            raise LookupError("No UI draft repository is registered.")
+        return self._ui_drafts

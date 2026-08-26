@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import threading
 import unittest
+import base64
+from pathlib import Path
 
 from langchain.messages import AIMessage
 
@@ -117,6 +119,60 @@ class AgentApplicationTests(unittest.TestCase):
                     "selected_object_id": "draft_sr_api_test",
                 }
             )
+
+    def test_chat_stores_trusted_attachment_metadata_in_runtime(self) -> None:
+        graph = CapturingGraph()
+        app = application(graph)
+        encoded = base64.b64encode(b"%PDF invoice").decode("ascii")
+
+        app.chat(
+            {
+                "message": "Create an Invoice draft",
+                "conversation_id": "conversation_invoice_upload",
+                "attachments": [
+                    {
+                        "name": "invoice.pdf",
+                        "type": "application/pdf",
+                        "data": encoded,
+                    }
+                ],
+            }
+        )
+
+        self.assertEqual(len(graph.context.attachments), 1)
+        attachment = graph.context.attachments[0]
+        self.assertEqual(attachment.file_name, "invoice.pdf")
+        self.assertEqual(attachment.mime_type, "application/pdf")
+        stored = app.backend.service("invoice").attachments.get(
+            graph.context,
+            attachment.attachment_id,
+        )
+        self.assertEqual(stored.data, b"%PDF invoice")
+
+    def test_get_authoritative_invoice_draft(self) -> None:
+        app = application()
+        draft = {
+            "object_id": "draft_inv_api_test",
+            "object_type": "invoice",
+            "lifecycle": "ui_draft",
+            "version": 1,
+            "fields": {"subject": "Test invoice"},
+        }
+        app.backend.ui_drafts.seed_draft("workspace_demo", draft)
+
+        loaded = app.get_draft("draft_inv_api_test")
+
+        self.assertEqual(loaded["draft"]["object_type"], "invoice")
+
+    def test_static_ui_contains_invoice_renderer_and_review_sections(self) -> None:
+        static = Path(__file__).resolve().parents[1] / "static"
+        markup = (static / "index.html").read_text(encoding="utf-8")
+        script = (static / "app.js").read_text(encoding="utf-8")
+
+        self.assertIn('id="invoiceDraft"', markup)
+        self.assertIn('id="invoiceEntries"', markup)
+        self.assertIn('draft.object_type === "invoice"', script)
+        self.assertIn("function renderInvoiceDraft", script)
 
 
 if __name__ == "__main__":

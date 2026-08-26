@@ -100,6 +100,8 @@ button { color: inherit; }
 .draft-status-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }
 .draft-status { color: var(--green); font-size: 11px; font-weight: 700; }
 .draft-status i { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: #48a578; }
+.draft-status.warning { color: #ad5b26; }
+.draft-status.warning i { background: var(--orange); }
 .version { font: 10px "DM Mono", monospace; color: var(--muted); }
 .draft-title-block { padding-bottom: 20px; border-bottom: 1px solid #e8e8e3; }
 .draft-type { color: var(--orange); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
@@ -117,6 +119,21 @@ button { color: inherit; }
 .draft-residents strong { font-size: 12px; }
 .draft-residents span { color: var(--muted); font-size: 9px; text-align: right; }
 .draft-residents p { margin: 5px 0 0; color: var(--green); font: 10px/1.4 "DM Mono", monospace; overflow-wrap: anywhere; }
+.invoice-issues { display: grid; gap: 7px; margin: 18px 0 0; padding: 12px 12px 12px 28px; border: 1px solid #efcbb2; border-radius: 10px; color: #7d421f; background: #fff7f1; font-size: 11px; line-height: 1.45; }
+.invoice-lines { margin: 0 0 20px; }
+.invoice-lines h4 { margin: 0 0 8px; color: #8d938f; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+.invoice-table-wrap { overflow-x: auto; border: 1px solid #e4e6e1; border-radius: 10px; }
+.invoice-lines table { width: 100%; border-collapse: collapse; font-size: 10px; white-space: nowrap; }
+.invoice-lines th, .invoice-lines td { padding: 9px 10px; border-bottom: 1px solid #ecece7; text-align: right; }
+.invoice-lines th { color: #7e8580; background: #f7f7f3; font-size: 8px; letter-spacing: .08em; text-transform: uppercase; }
+.invoice-lines th:first-child, .invoice-lines td:first-child { min-width: 180px; text-align: left; white-space: normal; }
+.invoice-lines tbody tr:last-child td { border-bottom: 0; }
+.invoice-totals { display: grid; gap: 7px; margin: 0 0 22px; padding: 14px; border-radius: 10px; background: #f6f7f3; }
+.invoice-totals div { display: flex; justify-content: space-between; gap: 16px; }
+.invoice-totals dt, .invoice-totals dd { margin: 0; font-size: 11px; }
+.invoice-totals dt { color: var(--muted); }
+.invoice-totals .grand-total { padding-top: 8px; border-top: 1px solid #d9dcd5; font-weight: 700; }
+.invoice-notes { padding-top: 18px; border-top: 1px solid #e8e8e3; }
 .draft-json-section { margin: 0 0 18px; }
 .draft-json-section h4 { margin: 0 0 8px; color: #8d938f; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
 .draft-json-section pre { max-height: 420px; overflow: auto; margin: 0; padding: 14px; border-radius: 10px; color: #cde2d5; background: #17231d; font: 10px/1.55 "DM Mono", monospace; white-space: pre; tab-size: 2; }

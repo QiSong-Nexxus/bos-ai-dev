@@ -64,6 +64,22 @@ class AgentGraphTests(unittest.TestCase):
             "mistral-ocr",
         )
 
+    def test_invoice_models_inherit_agent_models_by_default(self) -> None:
+        settings = Settings(
+            openrouter_api_key="test-key",
+            main_model="qwen/example-primary",
+            main_fallback_models=("qwen/example-fallback",),
+        )
+
+        self.assertEqual(
+            settings.resolved_invoice_model,
+            "qwen/example-primary",
+        )
+        self.assertEqual(
+            settings.resolved_invoice_fallback_models,
+            ("qwen/example-fallback",),
+        )
+
     def test_prompt_forbids_internal_system_information_and_ids(self) -> None:
         self.assertIn(
             "Never include internal system information in a user-facing response",

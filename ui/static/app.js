@@ -24,6 +24,12 @@ const elements = {
   draftResidentsSection: document.querySelector("#draftResidentsSection"),
   draftResidents: document.querySelector("#draftResidents"),
   draftJson: document.querySelector("#draftJson"),
+  draftStatus: document.querySelector("#draftStatus"),
+  draftTypeLabel: document.querySelector("#draftTypeLabel"),
+  serviceRequestDraft: document.querySelector("#serviceRequestDraft"),
+  invoiceDraft: document.querySelector("#invoiceDraft"),
+  invoiceIssues: document.querySelector("#invoiceIssues"),
+  invoiceEntries: document.querySelector("#invoiceEntries"),
   eventCount: document.querySelector("#eventCount"),
   debug: document.querySelector("#debugOutput"),
   taskStatus: document.querySelector("#taskStatus, #scopeDecision"),
@@ -119,6 +125,17 @@ function humanize(value) {
   return String(value).replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
 
+function money(value) {
+  if (value === null || value === undefined || value === "") return "—";
+  const number = Number(value);
+  if (!Number.isFinite(number)) return String(value);
+  return new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD" }).format(number);
+}
+
+function textList(values) {
+  return values.filter((value) => value !== null && value !== undefined && String(value).trim()).join(" · ") || "—";
+}
+
 function ensureResidentElements() {
   if (elements.draftResidentsSection && elements.draftResidents) return true;
   const draftFields = document.querySelector(".draft-fields");
@@ -171,6 +188,102 @@ function renderResidents(units) {
   }
 }
 
+function renderServiceRequestDraft(draft) {
+  const fields = draft.fields || {};
+  const location = fields.location || {};
+  const building = location.building || {};
+  const units = location.units || [];
+  elements.serviceRequestDraft.hidden = false;
+  elements.invoiceDraft.hidden = true;
+  elements.draftTypeLabel.textContent = "Service Request";
+  elements.draftStatus.classList.remove("warning");
+  elements.draftStatus.innerHTML = "<i></i> Ready for review";
+  document.querySelector("#draftTitle").textContent = fields.title || "Untitled request";
+  document.querySelector("#draftDetails").textContent = fields.description || "—";
+  document.querySelector("#draftType").textContent = humanize(fields.category);
+  document.querySelector("#draftArea").textContent = humanize(fields.issueArea);
+  document.querySelector("#draftBuilding").textContent = building.display_name || "—";
+  document.querySelector("#draftLocation").textContent = units.length ? units.map((unit) => unit.display_name || unit.number).join(", ") : humanize(location.kind);
+  renderResidents(units);
+}
+
+function renderInvoiceDraft(draft) {
+  const fields = draft.fields || {};
+  const review = draft.review || {};
+  const reported = review.reported || {};
+  const computed = review.computed || {};
+  const vendor = fields.vendor || {};
+  const contact = vendor.contact || {};
+  const contactInfo = vendor.contactInfo || {};
+  const period = fields.expensePeriod || {};
+  const memos = fields.memos || {};
+  const issues = review.issues || [];
+
+  elements.serviceRequestDraft.hidden = true;
+  elements.invoiceDraft.hidden = false;
+  elements.draftTypeLabel.textContent = "Invoice";
+  elements.draftStatus.classList.toggle("warning", review.status === "needs_attention");
+  elements.draftStatus.innerHTML = review.status === "needs_attention"
+    ? "<i></i> Needs attention"
+    : "<i></i> Ready for review";
+  document.querySelector("#draftTitle").textContent = fields.subject || "Untitled invoice";
+  document.querySelector("#invoiceNumber").textContent = fields.refNumber || "—";
+  document.querySelector("#invoiceVendor").textContent = vendor.name || "—";
+  document.querySelector("#invoiceVendorContact").textContent = textList([
+    contact.name,
+    contact.email,
+    contact.phone,
+    contactInfo.street1,
+    contactInfo.city,
+    contactInfo.province,
+    contactInfo.postalCode,
+  ]);
+  document.querySelector("#invoiceDueDate").textContent = fields.paymentDueDate || "—";
+  document.querySelector("#invoiceExpensePeriod").textContent = textList([
+    humanize(period.type),
+    period.fromDate,
+    period.toDate,
+  ]);
+  document.querySelector("#invoiceSource").textContent = draft.source?.file_name || "—";
+  document.querySelector("#invoiceSubtotal").textContent = money(computed.subtotal);
+  document.querySelector("#invoiceDiscount").textContent = money(computed.discountAmount);
+  document.querySelector("#invoiceTax").textContent = money(reported.hstTaxes);
+  document.querySelector("#invoiceTotal").textContent = money(reported.totalAmount);
+  document.querySelector("#invoiceGlAccount").textContent = fields.glAccount || "—";
+  document.querySelector("#invoiceParser").textContent = humanize(draft.source?.parser);
+  document.querySelector("#invoiceMemos").textContent = textList([
+    memos.vendor,
+    memos.managementCompany,
+    memos.propertyManager,
+  ]);
+
+  elements.invoiceIssues.replaceChildren();
+  elements.invoiceIssues.hidden = issues.length === 0;
+  for (const issue of issues) {
+    const item = document.createElement("li");
+    item.textContent = issue.message || humanize(issue.code);
+    elements.invoiceIssues.append(item);
+  }
+
+  elements.invoiceEntries.replaceChildren();
+  for (const entry of fields.entries || []) {
+    const row = document.createElement("tr");
+    const values = [
+      entry.name || "—",
+      entry.quantity ?? "—",
+      money(entry.price),
+      money(entry.incrementalAdjustment),
+      money(Number(entry.price || 0) * Number(entry.quantity || 0) + Number(entry.incrementalAdjustment || 0)),
+    ];
+    for (const value of values) {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.append(cell);
+    }
+    elements.invoiceEntries.append(row);
+  }
+}
+
 function renderDraft(draft) {
   state.latestDraft = draft;
   state.selectedObjectId = draft.object_id;
@@ -184,19 +297,10 @@ function renderDraft(draft) {
   if (existingIndex >= 0) state.visibleObjects[existingIndex] = descriptor;
   else state.visibleObjects.push(descriptor);
 
-  const fields = draft.fields || {};
-  const location = fields.location || {};
-  const building = location.building || {};
-  const units = location.units || [];
-  document.querySelector("#draftTitle").textContent = fields.title || "Untitled request";
+  if (draft.object_type === "invoice") renderInvoiceDraft(draft);
+  else renderServiceRequestDraft(draft);
   document.querySelector("#draftId").textContent = draft.object_id || "Draft";
   document.querySelector("#draftVersion").textContent = `v${draft.version || 1}`;
-  document.querySelector("#draftDetails").textContent = fields.description || "—";
-  document.querySelector("#draftType").textContent = humanize(fields.category);
-  document.querySelector("#draftArea").textContent = humanize(fields.issueArea);
-  document.querySelector("#draftBuilding").textContent = building.display_name || "—";
-  document.querySelector("#draftLocation").textContent = units.length ? units.map((unit) => unit.display_name || unit.number).join(", ") : humanize(location.kind);
-  renderResidents(units);
   elements.emptyReview.hidden = true;
   elements.draftReview.hidden = false;
   if (elements.draftJson) {
