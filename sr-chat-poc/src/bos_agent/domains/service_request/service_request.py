@@ -73,12 +73,14 @@ def _groups_were_provided(runtime: Runtime, group_references: list[str]) -> bool
 
 def _residents_were_provided(
     runtime: Runtime,
+    draft_id: str,
     references: list[str],
 ) -> bool:
-    user_text = " ".join(_human_text(runtime).casefold().split())
-    normalized = [" ".join(value.casefold().split()) for value in references]
-    return bool(normalized) and all(
-        reference and reference in user_text for reference in normalized
+    return _service(runtime).resident_references_were_provided(
+        runtime.context,
+        draft_id=draft_id,
+        references=references,
+        user_text=_human_text(runtime),
     )
 
 
@@ -100,6 +102,11 @@ def create_or_edit_service_request_draft():
        - unit: one in-unit issue
        - multiple_units: issue affecting two or more units
        - groups: one or more predefined groups in a building
+       Every Service Request must resolve to at least one unit. Lobby, hallway,
+       parking, roof, and other common-area issues are not building-only requests.
+       If the user supplied neither a unit number nor a predefined group, ask for a
+       unit number in the same consolidated clarification question. Do not infer a
+       unit, invent a group, or proceed using only the building/common-area name.
     4. For groups, call get_service_request_location_groups to load authoritative
        group IDs, names, and unit counts. Never construct or modify group membership.
     5. Resolve a new or changed location with resolve_service_request_location.
@@ -122,12 +129,20 @@ def create_or_edit_service_request_draft():
     7. For edit, call patch_current_service_request_draft with only set_fields,
        clear_fields, an optional resolved location receipt, and/or resident_selection.
        Resident references are resolved only within authoritative residents belonging
-       to the draft's units.
+       to the draft's units. To remove one resident while preserving the draft's
+       units, use resident_selection mode=include_only with the residents the user
+       wants to keep. Prefer the exact resident name written by the user. A matching
+       authoritative email or internal resident ID is also accepted when the user
+       explicitly named that same resident. Resident filtering never requires
+       removing the resident's unit. These canonical aliases are for tool input only;
+       never mention them or explain their internal representation to the user.
     8. If validation or patching reports missing or invalid data, save task state and
        ask one concise question. On a version conflict, reload; never overwrite.
     9. On valid create, call create_service_request_draft.
    10. Tell the user the draft is ready to review in the UI. Never call it saved or
-       published and never ask for confirmation to merely display the draft.
+       published and never ask for confirmation to merely display the draft. Mention
+       buildings, units, groups, and residents only by their safe display values;
+       never include their internal IDs, receipts, draft IDs, or version metadata.
 
 For this POC, never adopt a draft merely because the UI selected or displayed it.
 Only edit the draft identified by the current active task. UI-originated draft
@@ -279,6 +294,16 @@ def resolve_service_request_location(
         return failure(
             "UNIT_NOT_USER_PROVIDED",
             "Ask the user to provide every unit before resolving the location.",
+            suggested_action="ask_user",
+            missing_fields=["unit_numbers"],
+        )
+    if location_kind == "groups" and not groups:
+        return failure(
+            "UNIT_REQUIRED",
+            (
+                "No predefined group was supplied. Ask the user for a unit number "
+                "before preparing the Service Request draft."
+            ),
             suggested_action="ask_user",
             missing_fields=["unit_numbers"],
         )
@@ -435,6 +460,7 @@ def patch_current_service_request_draft(
         and selection.mode == "include_only"
         and _residents_were_provided(
             runtime,
+            draft_id,
             [resident.reference for resident in selection.references],
         )
     )

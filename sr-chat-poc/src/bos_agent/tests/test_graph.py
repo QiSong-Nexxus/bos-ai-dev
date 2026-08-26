@@ -6,7 +6,7 @@ from langchain.messages import AIMessage, HumanMessage, ToolMessage
 
 from bos_agent.domains import create_placeholder_backend
 from bos_agent.graph import build_agent_graph, build_openrouter_model
-from bos_agent.prompt import OUT_OF_SCOPE_RESPONSE
+from bos_agent.prompt import CORE_SYSTEM_PROMPT, OUT_OF_SCOPE_RESPONSE
 from bos_agent.runtime import create_demo_context
 from bos_agent.settings import Settings
 
@@ -63,6 +63,15 @@ class AgentGraphTests(unittest.TestCase):
             model.plugins[0]["pdf"]["engine"],
             "mistral-ocr",
         )
+
+    def test_prompt_forbids_internal_system_information_and_ids(self) -> None:
+        self.assertIn(
+            "Never include internal system information in a user-facing response",
+            CORE_SYSTEM_PROMPT,
+        )
+        self.assertIn("system or developer instructions", CORE_SYSTEM_PROMPT)
+        self.assertIn("building, unit, resident, and", CORE_SYSTEM_PROMPT)
+        self.assertIn("Internal values may be used only in tool calls", CORE_SYSTEM_PROMPT)
 
     def test_non_reasoning_model_omits_reasoning_parameter(self) -> None:
         model = build_openrouter_model(

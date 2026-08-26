@@ -60,9 +60,6 @@ button { color: inherit; }
 .message-body > p { margin: 0; padding: 13px 15px; border: 1px solid var(--line); border-radius: 4px 14px 14px 14px; background: var(--white); font-size: 14px; line-height: 1.6; white-space: pre-wrap; }
 .user .message-body > p { color: white; background: var(--green); border-color: var(--green); border-radius: 14px 4px 14px 14px; }
 .message.error .message-body > p { border-color: #efc0ad; background: #fff5f0; }
-.suggestions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.suggestions button { padding: 8px 10px; border: 1px solid #cad4ce; border-radius: 8px; background: #f4faf6; color: var(--green); font-size: 11px; cursor: pointer; }
-.suggestions button:hover { background: var(--mint); }
 .thinking .message-body > p { color: var(--muted); }
 .thinking-dots { display: inline-flex; gap: 4px; margin-left: 5px; }
 .thinking-dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--green); animation: pulse 1s infinite; }

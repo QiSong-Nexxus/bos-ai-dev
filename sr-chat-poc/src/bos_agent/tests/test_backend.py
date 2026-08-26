@@ -38,6 +38,19 @@ class ServiceRequestServiceTests(unittest.TestCase):
         self.assertFalse(result["ok"])
         self.assertEqual(result["error"]["code"], "UNIT_REQUIRED")
 
+    def test_common_area_group_mode_without_group_requires_unit(self) -> None:
+        result = self.service.resolve_service_location(
+            self.context,
+            building_reference="Lakeview Residences",
+            unit_numbers=[],
+            group_references=[],
+            location_kind="groups",
+        )
+
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["error"]["code"], "UNIT_REQUIRED")
+        self.assertEqual(result["error"]["missing_fields"], ["unit_numbers"])
+
     def test_inferred_building_requires_explicit_confirmation(self) -> None:
         inferred = self.service.resolve_service_location(
             self.context,

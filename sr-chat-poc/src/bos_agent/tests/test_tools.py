@@ -169,6 +169,21 @@ class DraftToolBoundaryTests(unittest.TestCase):
             ["101", "102"],
         )
 
+    def test_common_area_without_unit_or_group_requests_unit_number(self) -> None:
+        result = resolve_service_request_location.func(
+            location_kind="groups",
+            building_reference="Lakeview Residences",
+            group_references=[],
+            runtime=self._runtime(
+                "Create a Service Request for a broken lobby light at "
+                "Lakeview Residences"
+            ),
+        )
+
+        self.assertEqual(result["error"]["code"], "UNIT_REQUIRED")
+        self.assertEqual(result["error"]["missing_fields"], ["unit_numbers"])
+        self.assertIn("Ask the user for a unit number", result["error"]["message"])
+
     def test_agent_cannot_use_inferred_building_before_user_confirmation(self) -> None:
         inferred = resolve_service_request_location.func(
             location_kind="unit",
@@ -289,7 +304,7 @@ class DraftToolBoundaryTests(unittest.TestCase):
             "Updated by the agent",
         )
 
-    def test_read_and_patch_agent_generated_draft_resident_subset(self) -> None:
+    def test_resident_name_authorizes_matching_canonical_id(self) -> None:
         location = self.service.resolve_service_location(
             self.context,
             building_reference="Maple Heights",
@@ -326,7 +341,11 @@ class DraftToolBoundaryTests(unittest.TestCase):
                 expected_version=1,
                 resident_selection=ResidentSelectionPatch(
                     mode="include_only",
-                    references=[ResidentReference(reference="Jessica Brown")],
+                    references=[
+                        ResidentReference(
+                            reference="resident:jessica.brown@example.com"
+                        )
+                    ],
                 ),
             ),
             runtime=runtime,
@@ -339,6 +358,32 @@ class DraftToolBoundaryTests(unittest.TestCase):
         self.assertEqual(
             [resident["name"] for resident in residents],
             ["Jessica Brown"],
+        )
+
+        unauthorized = patch_current_service_request_draft.func(
+            patch=ServiceRequestDraftPatch(
+                expected_version=2,
+                resident_selection=ResidentSelectionPatch(
+                    mode="include_only",
+                    references=[
+                        ResidentReference(
+                            reference="resident:michael.brown@example.com"
+                        )
+                    ],
+                ),
+            ),
+            runtime=self._runtime(
+                "Only include Jessica Brown",
+                active_task=patched.update["active_task"],
+                active_task_revision=patched.update["active_task_revision"],
+            ),
+        )
+        unauthorized_payload = json.loads(
+            unauthorized.update["messages"][0].content
+        )
+        self.assertEqual(
+            unauthorized_payload["error"]["code"],
+            "RESIDENT_NOT_USER_PROVIDED",
         )
 
     def test_rejects_ui_seeded_draft_without_active_ai_task(self) -> None:

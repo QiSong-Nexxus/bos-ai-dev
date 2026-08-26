@@ -320,7 +320,6 @@ elements.input.addEventListener("keydown", (event) => {
 elements.attach.addEventListener("click", () => elements.file.click());
 elements.file.addEventListener("change", () => { addFiles(elements.file.files); elements.file.value = ""; });
 elements.newChat.addEventListener("click", resetConversation);
-document.querySelectorAll("[data-prompt]").forEach((button) => button.addEventListener("click", () => sendMessage(button.dataset.prompt)));
 document.querySelector("#copyDraftButton").addEventListener("click", async () => {
   if (!state.latestDraft) return;
   await navigator.clipboard.writeText(JSON.stringify(state.latestDraft, null, 2));

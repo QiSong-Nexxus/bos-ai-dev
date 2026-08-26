@@ -253,10 +253,13 @@ class PlaceholderServiceRequestService:
             )
         if location_kind == "groups" and not normalized_group_references:
             return failure(
-                "GROUP_REQUIRED",
-                "At least one user-provided predefined group is required.",
+                "UNIT_REQUIRED",
+                (
+                    "No predefined group was supplied. A user-provided unit number "
+                    "is required, including for common-area issues."
+                ),
                 suggested_action="ask_user",
-                missing_fields=["group_references"],
+                missing_fields=["unit_numbers"],
             )
         if location_kind == "groups" and not reference:
             return failure(
@@ -535,6 +538,46 @@ class PlaceholderServiceRequestService:
             {"draft": draft, "version": int(draft.get("version", 1))},
             "The current Service Request draft was loaded from the UI.",
         )
+
+    def resident_references_were_provided(
+        self,
+        context: AgentRuntimeContext,
+        *,
+        draft_id: str,
+        references: list[str],
+        user_text: str,
+    ) -> bool:
+        """Authorize canonical resident aliases when the user named the resident."""
+
+        if not references:
+            return False
+        read = self.get_ui_draft(context, draft_id=draft_id)
+        if not read["ok"]:
+            return False
+        location = read["data"]["draft"].get("fields", {}).get("location", {})
+        residents = [
+            resident
+            for unit in location.get("units", [])
+            if isinstance(unit, dict)
+            for resident in unit.get("residents", [])
+            if isinstance(resident, dict)
+        ]
+        normalized_user_text = " ".join(user_text.casefold().split())
+        for requested in references:
+            reference = " ".join(requested.casefold().split())
+            matches = []
+            for resident in residents:
+                aliases = {
+                    " ".join(str(resident.get(field) or "").casefold().split())
+                    for field in ("id", "name", "email")
+                }
+                if reference and reference in aliases:
+                    matches.append(aliases)
+            if len(matches) != 1:
+                return False
+            if not any(alias and alias in normalized_user_text for alias in matches[0]):
+                return False
+        return True
 
     @staticmethod
     def _validate_fields(

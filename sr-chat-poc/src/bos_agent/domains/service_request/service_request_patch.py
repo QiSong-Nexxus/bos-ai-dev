@@ -18,11 +18,22 @@ class ServiceRequestFieldUpdates(StrictModel):
 
 
 class ResidentReference(StrictModel):
-    reference: str
+    reference: str = Field(
+        description=(
+            "Prefer the exact resident name written by the user. A matching "
+            "authoritative email or resident ID is accepted only when the user "
+            "named that same resident."
+        )
+    )
 
 
 class ResidentSelectionPatch(StrictModel):
-    mode: Literal["include_only", "include_all"]
+    mode: Literal["include_only", "include_all"] = Field(
+        description=(
+            "Use include_only to keep named residents without removing their units; "
+            "use include_all to restore all authoritative residents."
+        )
+    )
     references: list[ResidentReference] = Field(default_factory=list)
 
 
